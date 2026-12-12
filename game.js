@@ -78,7 +78,7 @@ function menu(){
   render(`<span class="tag">香港街機 • ENDLESS RUNNER</span><div class="covercard"><img class="coverart" src="${heroArt}" alt="Hong Kong Rush cover art"></div><div class="crewstrip">${chars.map((c,i)=>`<div class="crewcard"><img class="miniThumb" src="${charArt[i]}" alt="${c[0]}"><small>${c[0]}</small></div>`).join('')}</div><h1>RUN THE CITY!</h1><p>Four runners. Three iconic Hong Kong maps. One very determined professor chasing after you.</p><p>🏆 Personal best: ${best.toLocaleString()}</p>${btn('START RUN','characters','primary')}${btn('How to play','help')}${btn(sound?'🔊 Sound on':'🔇 Sound off','sound')}<small>Swipe to run • Mobile-first • Free to play</small>`);
 }
 function characters(){
-  state='characters';
+  stopVoice(); state='characters';
   render(`<span class="tag">STEP 1 / 3</span><h2>Choose your runner</h2><div class="runnerPreview"><img src="${charArt[character]}" alt="${chars[character][0]} portrait"><div><b>${chars[character][0]}</b><div>${chars[character][1]}</div><small>${chars[character][3]}</small></div></div><div class="grid chars">${chars.map((c,i)=>`<button class="tile charcard ${i===character?'active':''}" data-char="${i}"><img class="charthumb" src="${charArt[i]}" alt="${c[0]} portrait"><div class="charinfo"><b>${c[0]}</b><span>${c[1]}</span><small>${c[3]}</small></div></button>`).join('')}</div>${btn('NEXT: GEAR UP','gear','primary')}${btn('Back','menu')}`);
 }
 function gearpage(){
@@ -109,11 +109,11 @@ function pause(){
 function resume(){ state=run.oldState||'run'; panel.hidden=true; hud.hidden=false; controls.hidden=state==='intro'; last=performance.now(); }
 function finish(){
   state='end';
-  const score=Math.floor(run.score);
+  const score=Math.floor(run.score), record=score>best;
   if(score>best){ best=score; try{ localStorage.setItem('hkrBest',best); }catch(e){} }
   const rank=score>=10000?'Hong Kong Legend':score>=6000?'Neon Master':score>=3000?'Harbour Hero':score>=1000?'Campus Rookie':'Lost Tourist';
   tone(150,.5,'triangle'); sayCatch();
-  render(`<div class="runnerPreview"><img src="assets/professor.webp" alt="Professor Xi Li"><div><b>Xi Li caught ${chars[character][0]}!</b><div>嘿嘿！抓到你了！</div><small>The chase is over this time.</small></div></div><div class="runnerPreview"><img src="${charArt[character]}" alt="${chars[character][0]} portrait"><div><b>${chars[character][0]}</b><div>${chars[character][1]}</div><small>${rank}</small></div></div><h2>Class dismissed!</h2><h1>${score.toLocaleString()}</h1><p>${Math.floor(run.dist)} m • 🪙 ${run.coins} • Best ${best}</p>${btn('RUN AGAIN','start','primary')}${btn('Change runner / gear / map','characters')}${btn('Main menu','menu')}`);
+  render(`<div class="result-head"><span class="tag">RUN COMPLETE • ${maps[map][0]}</span><h2>CAUGHT!</h2><div class="catch-scene"><img class="caught-runner" src="${charArt[character]}" alt="${chars[character][0]}"><img class="catch-prof" src="assets/professor.webp" alt="Professor Xi Li"><span class="catch-label">嘿嘿！抓到你了！</span></div><p>Xi Li caught ${chars[character][0]}!</p></div><div class="result-score"><small>FINAL SCORE</small><h1>${score.toLocaleString()}</h1><strong>${rank}</strong>${record?'<span class="record">NEW PERSONAL BEST!</span>':''}</div><div class="result-stats"><div><small>DISTANCE</small><b>${Math.floor(run.dist)} m</b></div><div><small>COINS</small><b>${run.coins}</b></div><div><small>BEST</small><b>${best.toLocaleString()}</b></div></div>${btn('RUN AGAIN','start','primary')}${btn('Change runner / gear / map','characters')}${btn('Main menu','menu')}`);
 }
 
 function act(a){
@@ -208,7 +208,7 @@ function update(dt){
   if(state!=='run') return;
   r.t+=dt;
   const difficulty=1-Math.exp(-r.t/72);
-  const speed=(.60+map*.05+difficulty*.34)*(r.slow>0?.87:1);
+  const speed=(.68+map*.05+difficulty*.34)*(r.slow>0?.87:1);
   r.travel+=speed*dt; r.dist+=dt*speed*88; addScore(dt*speed*88);
   for(const k of ['jump','slide','inv','hit','prof','slow','noticeTime']) r[k]=Math.max(0,r[k]-dt);
   for(const k of Object.keys(r.boost)) r.boost[k]=Math.max(0,r.boost[k]-dt);
@@ -252,13 +252,12 @@ function staticBackground(){
   if(map===2){ circle(315,112,40,'#f5b6ea'); circle(315,112,22,'#ffe9fb'); } else { circle(310,112,38,'#fff4c2'); }
 
   if(map===1){
-    rect(0,210,420,165,'#6fb4cf'); rect(0,355,420,24,'#7fc7de');
+    rect(0,210,420,530,'#6fb4cf'); rect(0,355,420,385,'#63a5c1');
     const skyline=[28,62,46,120,84,52,65,140,40,88,96]; let x=0;
     skyline.forEach((w,i)=>{ const h=90+(i*37%120); rect(x,210-h,w,h,m[6]); for(let j=210-h+12;j<208;j+=16){ rect(x+5,j,4,6,'#f0d9b2'); if(w>50) rect(x+w-12,j,4,6,'#f0d9b2'); } x+=w-4; });
     rect(282,44,26,164,'#4d5a7a'); rect(289,28,12,22,'#4d5a7a'); ctx.strokeStyle='#dbe8ff'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(295,28); ctx.lineTo(295,12); ctx.stroke();
     circle(90,183,28,'#f9f2d8'); circle(90,183,22,'#4f6d87');
     for(let a=0;a<8;a++){ const ang=a*Math.PI/4; ctx.strokeStyle='#f9f2d8'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(90,183); ctx.lineTo(90+Math.cos(ang)*22,183+Math.sin(ang)*22); ctx.stroke(); }
-    rect(40,255,70,10,'#fff4d9'); rect(52,242,35,13,'#9fd1d9'); rect(55,235,7,8,'#3b6e7d'); rect(316,272,48,7,'#fff2d7'); rect(324,263,24,10,'#9fd1d9');
     for(let i=0;i<10;i++){ ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,377+i*7); ctx.lineTo(420,377+i*7+Math.sin(i)*3); ctx.stroke(); }
   } else if(map===2){
     const cols=['#2e245a','#4b2d78','#243a76','#552a67'];
@@ -299,14 +298,10 @@ function background(t){
       ctx.strokeStyle='rgba(80,95,110,.55)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+7,y-6,x+14,y); ctx.moveTo(x+14,y); ctx.quadraticCurveTo(x+21,y-6,x+28,y); ctx.stroke();
     }
   } else if(map===1){
-    // Harbour: moving ferry / boats, water sparkles, rotating ferris wheel spokes
-    const ferryX=40+((t*36)%440)-80;
-    rect(ferryX,258,72,10,'rgba(255,245,220,.95)'); rect(ferryX+12,244,34,14,'#8fd1d9'); rect(ferryX+18,236,8,9,'#356d7f');
-    const boatX=340-((t*28)%480);
-    rect(boatX,280,40,6,'rgba(255,242,220,.9)'); rect(boatX+10,271,18,10,'#9ec8d4');
+    // Harbour: water sparkles outside the running track, rotating wheel spokes
     for(let i=0;i<16;i++){
       const sx=(i*31+t*18)%420, sy=372+(i%5)*8+Math.sin(t*3+i)*2;
-      circle(sx,sy,1.8+(i%3)*.4,'rgba(255,255,255,.35)');
+      if(Math.abs(sx-210)>32+178*(sy-190)/550+8) circle(sx,sy,1.8+(i%3)*.4,'rgba(255,255,255,.35)');
     }
     ctx.save(); ctx.translate(90,183); ctx.rotate(t*.55);
     for(let a=0;a<8;a++){ let ang=a*Math.PI/4; ctx.strokeStyle='rgba(255,248,220,.75)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*22,Math.sin(ang)*22); ctx.stroke(); }
