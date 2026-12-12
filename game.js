@@ -18,9 +18,9 @@ const gear = [
   ['Energy Belt','🔋',30,'Flight duration +25%']
 ];
 const maps = [
-  ['Campus Dash','校園衝刺','☀️','Easy','#82c9dc','#eaf0bd','#657b65','#b8a184'],
-  ['Harbour Breeze','維港疾行','⛴️','Normal','#f3ad91','#fbe3ad','#436f8f','#5b627e'],
-  ['Neon Madness','旺角霓虹','🌃','Hard','#241d50','#c15c91','#493653','#353049']
+  ['Campus Dash','校園衝刺','☀️','University Route','#82c9dc','#eaf0bd','#657b65','#b8a184'],
+  ['Harbour Breeze','維港疾行','⛴️','Harbour Route','#f3ad91','#fbe3ad','#436f8f','#5b627e'],
+  ['Neon Madness','旺角霓虹','🌃','Neon Route','#241d50','#c15c91','#493653','#353049']
 ];
 const pos = [
   ['coin','🪙','Coin: +10 score'],
@@ -39,7 +39,7 @@ const obs = [
   ['TRAM','MOVE','#5bb6f9'],
   ['BARRIER','MOVE','#b66cff']
 ];
-const heroArt = 'assets/cover_v16.webp';
+const heroArt = 'assets/cover_v19.webp';
 const charArt = ['assets/jay.webp','assets/miko.webp','assets/baobao.webp','assets/zippy.webp'];
 const JUMP_TIME = 0.72, SLIDE_TIME = 0.6;
 
@@ -75,7 +75,7 @@ const btn = (txt,act,cl='') => `<button class="${cl}" data-go="${act}">${txt}</b
 
 function menu(){
   state='menu';stopVoice();
-  render(`<span class="tag">香港街機 • ENDLESS RUNNER</span><div class="covercard"><img class="coverart" src="${heroArt}" alt="Hong Kong Rush cover art"></div><div class="crewstrip">${chars.map((c,i)=>`<div class="crewcard"><img class="miniThumb" src="${charArt[i]}" alt="${c[0]}"><small>${c[0]}</small></div>`).join('')}</div><h1>RUN THE CITY!</h1><p>Four runners. Three iconic Hong Kong maps. One very determined professor chasing after you.</p><p>🏆 Personal best: ${best.toLocaleString()}</p>${btn('START RUN','characters','primary')}${btn('How to play','help')}${btn(sound?'🔊 Sound on':'🔇 Sound off','sound')}<small>Swipe to run • Mobile-first • Free to play</small>`);
+  render(`<span class="tag">香港街機 • ENDLESS RUNNER</span><div class="covercard"><img class="coverart" src="${heroArt}" alt="Hong Kong Rush cover art"></div><h1>RUN THE CITY!</h1><p>Four runners. Three iconic Hong Kong maps. One very determined professor chasing after you.</p><p>🏆 Personal best: ${best.toLocaleString()}</p>${btn('START RUN','characters','primary')}${btn('How to play','help')}${btn(sound?'🔊 Sound on':'🔇 Sound off','sound')}<small>Swipe to run • Mobile-first • Free to play</small>`);
 }
 function characters(){
   stopVoice(); state='characters';
@@ -88,7 +88,7 @@ function gearpage(){
 }
 function mappage(){
   state='maps';
-  render(`<span class="tag">STEP 3 / 3</span><h2>Where to run?</h2><div class="runnerPreview"><img src="${charArt[character]}" alt="${chars[character][0]} portrait"><div><b>${chars[character][0]}</b><div>${chars[character][1]}</div><small>Ready for ${maps[map][0]}</small></div></div>${maps.map((m,i)=>`<button class="maptile ${map===i?'active':''}" data-map="${i}" style="background:linear-gradient(120deg,${m[5]}77,#24203d)"><b>${m[2]} ${m[0]}</b>${m[1]} • ${m[3]}</button>`).join('')}${btn('READY, SET, RUN!','start','primary')}${btn('Back','gear')}`);
+  render(`<span class="tag">STEP 3 / 3</span><h2>Where to run?</h2><div class="runnerPreview"><img src="${charArt[character]}" alt="${chars[character][0]} portrait"><div><b>${chars[character][0]}</b><div>${chars[character][1]}</div><small>Ready for ${maps[map][0]}</small></div></div>${maps.map((m,i)=>`<button class="maptile ${map===i?'active':''}" data-map="${i}" style="background:linear-gradient(120deg,${m[5]}77,#24203d)"><b>${m[2]} ${m[0]}</b>${m[1]}<br><small>${m[3]}</small></button>`).join('')}${btn('READY, SET, RUN!','start','primary')}${btn('Back','gear')}`);
 }
 function help(){
   state='help';
@@ -96,7 +96,7 @@ function help(){
 }
 
 function start(){
-  run={t:0,dist:0,score:0,coins:0,hp:3,lane:1,x:1,jump:0,slide:0,objects:[],spawn:.45,travel:0,hudTime:0,buffer:null,shield:equip.includes(1)?1:0,inv:equip.includes(4)?8:0,boost:{},hit:0,streak:0,slow:0,notice:'',noticeTime:0,intro:1.55,count:.75,prof:4.8,oldState:'run'};
+  run={t:0,dist:0,score:0,coins:0,hp:3,lane:1,x:1,jump:0,slide:0,objects:[],spawn:.40,travel:0,hudTime:0,buffer:null,shield:equip.includes(1)?1:0,inv:equip.includes(4)?8:0,boost:{},hit:0,streak:0,slow:0,notice:'',noticeTime:0,intro:1.55,count:.75,prof:4.8,oldState:'run',caught:0,caughtLen:1.2};
   state='intro'; panel.hidden=true; hud.hidden=false; controls.hidden=true; last=performance.now();
   $('#runnerAvatar').src=charArt[character]; $('#runnerName').textContent=chars[character][0]; $('#runnerSkill').textContent=chars[character][1];
   tone(440,.15); sayStop(); updateHud();
@@ -111,12 +111,28 @@ function finish(){
   state='end';
   const score=Math.floor(run.score), record=score>best;
   if(score>best){ best=score; try{ localStorage.setItem('hkrBest',best); }catch(e){} }
-  const rank=score>=10000?'Hong Kong Legend':score>=6000?'Neon Master':score>=3000?'Harbour Hero':score>=1000?'Campus Rookie':'Lost Tourist';
-  tone(150,.5,'triangle'); sayCatch();
-  render(`<div class="result-head"><span class="tag">RUN COMPLETE • ${maps[map][0]}</span><h2>CAUGHT!</h2><div class="catch-scene"><img class="caught-runner" src="${charArt[character]}" alt="${chars[character][0]}"><img class="catch-prof" src="assets/professor.webp" alt="Professor Xi Li"><span class="catch-label">嘿嘿！抓到你了！</span></div><p>Xi Li caught ${chars[character][0]}!</p></div><div class="result-score"><small>FINAL SCORE</small><h1>${score.toLocaleString()}</h1><strong>${rank}</strong>${record?'<span class="record">NEW PERSONAL BEST!</span>':''}</div><div class="result-stats"><div><small>DISTANCE</small><b>${Math.floor(run.dist)} m</b></div><div><small>COINS</small><b>${run.coins}</b></div><div><small>BEST</small><b>${best.toLocaleString()}</b></div></div>${btn('RUN AGAIN','start','primary')}${btn('Change runner / gear / map','characters')}${btn('Main menu','menu')}`);
+  const rank=score>=12000?'Hong Kong Legend':score>=8000?'Neon Master':score>=4500?'Harbour Hero':score>=1800?'Campus Rookie':'Lost Tourist';
+  render(`<div class="result-head"><span class="tag">RUN COMPLETE • ${maps[map][0]}</span><h2>CAUGHT!</h2><div class="catch-scene"><img class="caught-runner" src="${charArt[character]}" alt="${chars[character][0]}"><img class="catch-prof" src="assets/professor.webp" alt="Professor Xi Li"><span class="catch-label">嘿嘿！抓到你了！</span></div><p>Xi Li caught ${chars[character][0]} on the ${maps[map][0]} route.</p></div><div class="result-score"><small>FINAL SCORE</small><h1>${score.toLocaleString()}</h1><strong>${rank}</strong>${record?'<span class="record">NEW PERSONAL BEST!</span>':''}</div><div class="result-stats"><div><small>DISTANCE</small><b>${Math.floor(run.dist)} m</b></div><div><small>COINS</small><b>${run.coins}</b></div><div><small>BEST</small><b>${best.toLocaleString()}</b></div></div><div class="result-actions"><button class="primary" data-go="start">RUN AGAIN</button><button data-go="characters">Change runner / gear / map</button><button data-go="menu">Main menu</button></div>`);
+}
+
+
+function startCaught(){
+  if(state==='caught'||state==='end') return;
+  state='caught';
+  controls.hidden=true;
+  stopVoice();
+  sayCatch();
+  tone(150,.38,'triangle');
+  run.caught=run.caughtLen||1.2;
 }
 
 function act(a){
+  if(state==='caught'){
+    r.caught=Math.max(0,r.caught-dt);
+    r.travel+=dt*.26;
+    if(r.caught<=0) finish();
+    return;
+  }
   if(state!=='run') return;
   if(a==='left'||a==='right'){ run.lane=Math.max(0,Math.min(2,run.lane+(a==='left'?-1:1))); return; }
   if(a==='jump'&&run.jump<=0&&run.slide<=0){ run.jump=JUMP_TIME; tone(540,.09,'triangle'); return; }
@@ -176,7 +192,7 @@ function hurt(){
   if(run.inv>0||run.hit>0||run.boost.ufo>0) return;
   if(run.shield){ run.shield--; notice('Backpack shield!'); tone(350,.2); return; }
   run.hp--; run.hit=1.5; run.prof=2.5; run.streak=0; notice('Professor is catching up!'); tone(130,.25,'sawtooth');
-  if(run.hp<=0) finish();
+  if(run.hp<=0) startCaught();
 }
 function pickup(o){
   if(o.kind==='coin'){ const n=character===1?12:10; run.coins++; addScore(n); tone(880,.06,'triangle',.04); }
@@ -196,25 +212,31 @@ function jumpHeight(r){ return r.jump>0?Math.sin(Math.PI*(1-r.jump/JUMP_TIME))*1
 function update(dt){
   const r=run;
   if(state==='intro'){
-    r.intro-=dt; r.travel+=dt*.42;
+    r.intro-=dt; r.travel+=dt*.52;
     if(r.intro<=0){ state='count'; controls.hidden=false; tone(620,.12,'triangle'); }
     return;
   }
   if(state==='count'){
-    r.count-=dt; r.travel+=dt*.48;
+    r.count-=dt; r.travel+=dt*.58;
     if(r.count<=0){ state='run'; tone(740,.2); }
+    return;
+  }
+  if(state==='caught'){
+    r.caught=Math.max(0,r.caught-dt);
+    r.travel+=dt*.26;
+    if(r.caught<=0) finish();
     return;
   }
   if(state!=='run') return;
   r.t+=dt;
   const difficulty=1-Math.exp(-r.t/72);
-  const speed=(.68+map*.05+difficulty*.34)*(r.slow>0?.87:1);
-  r.travel+=speed*dt; r.dist+=dt*speed*88; addScore(dt*speed*88);
+  const speed=(.98+difficulty*.54)*(r.slow>0?.90:1);
+  r.travel+=speed*dt; r.dist+=dt*speed*96; addScore(dt*speed*96);
   for(const k of ['jump','slide','inv','hit','prof','slow','noticeTime']) r[k]=Math.max(0,r[k]-dt);
   for(const k of Object.keys(r.boost)) r.boost[k]=Math.max(0,r.boost[k]-dt);
-  r.x += (r.lane-r.x)*(1-Math.exp(-dt*25));
+  r.x += (r.lane-r.x)*(1-Math.exp(-dt*34));
   r.spawn-=dt;
-  if(r.spawn<=0){ spawn(); r.spawn=Math.max(.84,1.22-map*.06-difficulty*.24)+Math.random()*.12; }
+  if(r.spawn<=0){ spawn(); r.spawn=Math.max(.58,.90-difficulty*.20)+Math.random()*.08; }
   for(const o of r.objects){
     const prev=o.z; o.z-=dt*speed;
     if(!o.done&&prev>.13&&o.z<=.13){
@@ -381,7 +403,7 @@ function runner(x,y,scale,t,jumpP,slideP){
 }
 
 function draw(){
-  const r=run, active=r&&['run','count','intro','pause','end'].includes(state), t=active?r.t:performance.now()/2500;
+  const r=run, active=r&&['run','count','intro','pause','end','caught'].includes(state), t=active?r.t:performance.now()/2500;
   background(active?r.travel:0);
   if(!active) return;
 
@@ -390,6 +412,22 @@ function draw(){
     runner(py.x,py.y-12,.88,t,-1,-1);
     if(prof.complete&&prof.naturalWidth){ const ph=220, pw=ph*prof.naturalWidth/prof.naturalHeight; ctx.drawImage(prof,210-pw/2,405,pw,ph); }
     text('別跑！',210,310,34,'#ffea95');
+    return;
+  }
+  if(state==='caught'){
+    const pgr=1-(r.caught/(r.caughtLen||1.2));
+    const runnerX=210+Math.sin(pgr*18)*6;
+    const runnerY=590-Math.sin(Math.min(1,pgr)*Math.PI)*26;
+    const profX=85+pgr*86;
+    ctx.fillStyle='rgba(19,18,38,.26)'; ctx.fillRect(0,0,420,740);
+    runner(runnerX,runnerY,.98,t,-1,Math.min(.95,pgr+.12));
+    if(prof.complete&&prof.naturalWidth){
+      const ph=230+Math.sin(pgr*Math.PI)*20,pw=ph*prof.naturalWidth/prof.naturalHeight;
+      ctx.drawImage(prof,profX,405,pw,ph);
+    }
+    for(let i=0;i<4;i++){ circle(210+(i-1.5)*24,420+Math.sin(t*12+i)*8,8+i*2,'rgba(255,226,138,.18)'); }
+    text('CAUGHT!',210,286,54,'#ffea95');
+    text('嘿嘿！抓到你了！',210,336,26,'#fff7d9');
     return;
   }
 
@@ -449,7 +487,7 @@ function draw(){
 
 function frame(now){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now;
-  if(run&&['run','count','intro'].includes(state)){ update(dt); draw(); }
+  if(run&&['run','count','intro','caught'].includes(state)){ update(dt); draw(); }
   else if(state==='pause') draw();
   raf=requestAnimationFrame(frame);
 }
