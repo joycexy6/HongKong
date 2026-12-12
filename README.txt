@@ -1,11 +1,5 @@
-HONG KONG RUSH / 香港狂奔
-
-1. Extract this ZIP. Open index.html locally to try the game.
-2. Create a public GitHub repository named hong-kong-rush (or use an existing project repository).
-3. Upload index.html, style.css, game.js and the assets folder to the repository ROOT. Do not upload the ZIP itself.
-4. Commit changes. Open Settings > Pages, choose Deploy from a branch, main, /(root), Save.
-5. When deployment succeeds, visit https://YOUR-USERNAME.github.io/hong-kong-rush/ (replace repository name if different).
-
-Controls: swipe or keyboard arrows; space also jumps. Tap buttons if needed.
-Audio: original synthesized arcade sound effects and the browser's generic English speech voice. No lecturer voice clone or original recording is included. The illustrated lecturer is included; obtain permission before public publishing.
-Art: original procedural Canvas scenes and character drawings, with system emoji for item icons. No third-party game assets. Browser voices and emoji vary by device. No external API or server required. Personal best is local only.
+HONG KONG RUSH v1.4
+Deploy: unzip and upload index.html, style.css, game.js, assets and this README directly to your HongKong repository root, main branch. Settings > Pages > Deploy from a branch > main / (root).
+Swipe or arrow keys: left/right lane, up jump, down roll; space jump; Esc pause.
+Coins, pineapple bun (8s double score), UFO flight; toxic dim sum and pedestrians are hazards.
+Professor: front during countdown, rear during chase. Audio is generic browser speech and synthesised arcade effects, not a real voice clone.
