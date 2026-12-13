@@ -41,6 +41,8 @@ const obs = [
 ];
 const heroArt = 'assets/cover_v19.webp';
 const charArt = ['assets/jay.webp','assets/miko.webp','assets/baobao.webp','assets/zippy.webp'];
+const catchArt = ['assets/caught_jay.webp','assets/caught_miko.webp','assets/caught_baobao.webp','assets/caught_zippy.webp'];
+const introArt = 'assets/intro_splash.webp';
 const JUMP_TIME = 0.72, SLIDE_TIME = 0.6;
 
 let character = 0, map = 0, equip = [], state = 'menu', sound = true, audio, run = null, last = 0, raf = 0;
@@ -48,6 +50,9 @@ let best = 0;
 try { best = Number(localStorage.getItem('hkrBest') || 0); } catch (e) {}
 const prof = new Image(); prof.src = 'assets/professor.webp';
 const profBack = new Image(); profBack.src = 'assets/professor_back.webp';
+const introSplash = new Image(); introSplash.src = introArt;
+const hkuStages = ['assets/hku_stage1.webp','assets/hku_stage2.webp','assets/hku_stage3.webp','assets/hku_stage4.webp'].map(src=>{ const img=new Image(); img.src=src; return img; });
+const catchPanels = catchArt.map(src=>{ const img=new Image(); img.src=src; return img; });
 
 function tone(freq=440,d=.12,type='sine',vol=.08){
   if(!sound) return;
@@ -67,8 +72,8 @@ for(const clip of Object.values(voiceClips)){clip.preload='auto';clip.volume=.9;
 function stopVoice(){for(const clip of Object.values(voiceClips)){clip.pause();clip.currentTime=0;}if(window.speechSynthesis)window.speechSynthesis.cancel();}
 function speakLine(text){if(!sound||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1;window.speechSynthesis.speak(u);}catch(e){}}
 function playLine(key,text){if(!sound)return;stopVoice();const clip=voiceClips[key];clip.play().catch(()=>{if(sound&&((key==='stop'&&['intro','count','run'].includes(state))||(key==='catch'&&state==='end')))speakLine(text);});}
-const sayStop=()=>playLine('stop','别跑！');
-const sayCatch=()=>playLine('catch','嘿嘿！抓到你了！');
+const sayStop=()=>playLine('stop',"Don't run!!!");
+const sayCatch=()=>playLine('catch','Hehe! I caught you!');
 
 function render(html){ panel.hidden=false; hud.hidden=true; controls.hidden=true; panel.dataset.screen=state; panel.innerHTML=html; panel.scrollTop=0; }
 const btn = (txt,act,cl='') => `<button class="${cl}" data-go="${act}">${txt}</button>`;
@@ -96,7 +101,7 @@ function help(){
 }
 
 function start(){
-  run={t:0,dist:0,score:0,coins:0,hp:3,lane:1,x:1,jump:0,slide:0,objects:[],spawn:.40,travel:0,hudTime:0,buffer:null,shield:equip.includes(1)?1:0,inv:equip.includes(4)?8:0,boost:{},hit:0,streak:0,slow:0,notice:'',noticeTime:0,intro:1.55,count:.75,prof:4.8,oldState:'run',caught:0,caughtLen:1.2};
+  run={t:0,dist:0,score:0,coins:0,hp:3,lane:1,x:1,jump:0,slide:0,objects:[],spawn:.40,travel:0,hudTime:0,buffer:null,shield:equip.includes(1)?1:0,inv:equip.includes(4)?8:0,boost:{},hit:0,streak:0,slow:0,notice:'',noticeTime:0,intro:1.8,count:.65,prof:4.8,oldState:'run',caught:0,caughtLen:1.2};
   state='intro'; panel.hidden=true; hud.hidden=false; controls.hidden=true; last=performance.now();
   $('#runnerAvatar').src=charArt[character]; $('#runnerName').textContent=chars[character][0]; $('#runnerSkill').textContent=chars[character][1];
   tone(440,.15); sayStop(); updateHud();
@@ -112,9 +117,8 @@ function finish(){
   const score=Math.floor(run.score), record=score>best;
   if(score>best){ best=score; try{ localStorage.setItem('hkrBest',best); }catch(e){} }
   const rank=score>=12000?'Hong Kong Legend':score>=8000?'Neon Master':score>=4500?'Harbour Hero':score>=1800?'Campus Rookie':'Lost Tourist';
-  render(`<div class="result-head"><span class="tag">RUN COMPLETE • ${maps[map][0]}</span><h2>CAUGHT!</h2><div class="catch-scene"><img class="caught-runner" src="${charArt[character]}" alt="${chars[character][0]}"><img class="catch-prof" src="assets/professor.webp" alt="Professor Xi Li"><span class="catch-label">嘿嘿！抓到你了！</span></div><p>Xi Li caught ${chars[character][0]} on the ${maps[map][0]} route.</p></div><div class="result-score"><small>FINAL SCORE</small><h1>${score.toLocaleString()}</h1><strong>${rank}</strong>${record?'<span class="record">NEW PERSONAL BEST!</span>':''}</div><div class="result-stats"><div><small>DISTANCE</small><b>${Math.floor(run.dist)} m</b></div><div><small>COINS</small><b>${run.coins}</b></div><div><small>BEST</small><b>${best.toLocaleString()}</b></div></div><div class="result-actions"><button class="primary" data-go="start">RUN AGAIN</button><button data-go="characters">Change runner / gear / map</button><button data-go="menu">Main menu</button></div>`);
+  render(`<div class="result-head"><span class="tag">RUN COMPLETE • ${maps[map][0]}</span><h2>CAUGHT!</h2><div class="catch-scene poster"><img class="catch-poster" src="${catchArt[character]}" alt="Caught result art for ${chars[character][0]}"><span class="catch-label">Hehe! I caught you!</span></div><p>Xi Li caught ${chars[character][0]} on the ${maps[map][0]} route.</p></div><div class="result-score"><small>FINAL SCORE</small><h1>${score.toLocaleString()}</h1><strong>${rank}</strong>${record?'<span class="record">NEW PERSONAL BEST!</span>':''}</div><div class="result-stats"><div><small>DISTANCE</small><b>${Math.floor(run.dist)} m</b></div><div><small>COINS</small><b>${run.coins}</b></div><div><small>BEST</small><b>${best.toLocaleString()}</b></div></div><div class="result-actions"><button class="primary" data-go="start">RUN AGAIN</button><button data-go="characters">Change runner / gear / map</button><button data-go="menu">Main menu</button></div>`);
 }
-
 
 function startCaught(){
   if(state==='caught'||state==='end') return;
@@ -127,12 +131,6 @@ function startCaught(){
 }
 
 function act(a){
-  if(state==='caught'){
-    r.caught=Math.max(0,r.caught-dt);
-    r.travel+=dt*.26;
-    if(r.caught<=0) finish();
-    return;
-  }
   if(state!=='run') return;
   if(a==='left'||a==='right'){ run.lane=Math.max(0,Math.min(2,run.lane+(a==='left'?-1:1))); return; }
   if(a==='jump'&&run.jump<=0&&run.slide<=0){ run.jump=JUMP_TIME; tone(540,.09,'triangle'); return; }
@@ -223,7 +221,7 @@ function update(dt){
   }
   if(state==='caught'){
     r.caught=Math.max(0,r.caught-dt);
-    r.travel+=dt*.26;
+    r.travel+=dt*.24;
     if(r.caught<=0) finish();
     return;
   }
@@ -247,7 +245,7 @@ function update(dt){
         if(!clear) hurt();
         else { addScore(20); r.streak++; if(r.streak%10===0) addScore(300); else if(r.streak%5===0) addScore(100); }
       } else if(near||(o.kind==='coin'&&(equip.includes(2)||r.boost.ufo>0)&&Math.abs(o.lane-r.x)<1.4)) pickup(o);
-      if(state==='end') break;
+      if(state==='end'||state==='caught') break;
     }
   }
   r.objects=r.objects.filter(o=>o.z>-.10);
@@ -261,6 +259,27 @@ function updateHud(){
   $('#effects').textContent=(run.noticeTime>0?run.notice:'')+' '+Object.entries(run.boost).filter(x=>x[1]>0).map(x=>(names[x[0]]||x[0])+' '+Math.ceil(x[1])+'s').join(' · ');
 }
 
+
+function drawImageCover(img,x,y,w,h,alpha=1){
+  if(!img||!img.complete||!img.naturalWidth) return false;
+  const iw=img.naturalWidth, ih=img.naturalHeight;
+  const scale=Math.max(w/iw,h/ih);
+  const dw=iw*scale, dh=ih*scale;
+  const dx=x+(w-dw)/2, dy=y+(h-dh)/2;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img,dx,dy,dw,dh);
+  ctx.restore();
+  return true;
+}
+function campusStageState(){
+  const dist=run?run.dist:0;
+  const seg=320;
+  const idx=Math.floor(dist/seg)%4;
+  const prog=(dist%seg)/seg;
+  return {idx,prog,name:['HKU Corridor','HKU Canteen','HKU Red Wall','Main Building'][idx]};
+}
+
 function rect(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
 function poly(points,c){ ctx.fillStyle=c; ctx.beginPath(); points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.closePath(); ctx.fill(); }
 function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
@@ -271,6 +290,10 @@ function staticBackground(){
   const m=maps[map], g=ctx.createLinearGradient(0,0,0,740);
   g.addColorStop(0,m[4]); g.addColorStop(.55,m[5]); g.addColorStop(1,m[5]);
   ctx.fillStyle=g; ctx.fillRect(0,0,420,740);
+  if(map===0){
+    // campus stage images are drawn dynamically in background() so we just keep a soft base here
+    return;
+  }
   if(map===2){ circle(315,112,40,'#f5b6ea'); circle(315,112,22,'#ffe9fb'); } else { circle(310,112,38,'#fff4c2'); }
 
   if(map===1){
@@ -286,9 +309,6 @@ function staticBackground(){
     for(let i=0;i<12;i++){ const x=i*38-10,w=34+(i%3)*6,h=150+(i*43%120); rect(x,205-h,w,h,cols[i%cols.length]); for(let j=205-h+14;j<202;j+=18){ rect(x+4,j,7,7,i%2?'#69f1ff':'#ff9dd0'); rect(x+w-12,j,7,7,i%2?'#ffe374':'#8ef6ff'); } }
     for(let i=0;i<5;i++){ const x=i*78+10; rect(x,92,52,16,i%2?'#15394f':'#5a2452'); ctx.strokeStyle=i%2?'#66eff4':'#ff75bb'; ctx.lineWidth=2; ctx.strokeRect(x,92,52,16); text(i%2?'NEON':'夜市',x+26,100,10,'#fff6d2'); }
     for(let i=0;i<9;i++){ ctx.strokeStyle='rgba(85,227,255,.11)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,150+i*9); ctx.lineTo(420,130+i*9); ctx.stroke(); }
-  } else {
-    for(let i=0;i<12;i++){ const x=i*39-12, y=90+(i*29%85); rect(x,y,35,300-y,m[6]); for(let j=y+12;j<285;j+=24){ rect(x+5,j,8,13,'#d6e0cb'); rect(x+21,j,8,13,'#b0c5ad'); } }
-    rect(110,120,200,155,'#b67c65'); poly([[95,120],[210,67],[325,120]],'#704b55'); rect(190,182,40,92,'#78544d'); text('HKU',210,147,24,'#fff1c8');
   }
   poly([[178,190],[242,190],[420,740],[0,740]],m[7]);
   poly([[172,190],[178,190],[0,740],[0,670]],'#d5bc9b');
@@ -296,31 +316,41 @@ function staticBackground(){
 }
 const bgCache=[];
 function background(t){
+  if(map===0){
+    ctx.fillStyle='#d8eef7'; ctx.fillRect(0,0,420,740);
+    const stage=campusStageState();
+    const next=(stage.idx+1)%4;
+    // Cross-fade near the end of each segment to suggest movement between HKU areas.
+    drawImageCover(hkuStages[stage.idx],0,0,420,740,1);
+    if(stage.prog>.86) drawImageCover(hkuStages[next],0,0,420,740,(stage.prog-.86)/.14);
+    // Slight readability veil behind the far track area.
+    const veil=ctx.createLinearGradient(0,0,0,740);
+    veil.addColorStop(0,'rgba(255,255,255,.10)'); veil.addColorStop(.35,'rgba(255,255,255,.03)'); veil.addColorStop(1,'rgba(255,255,255,.0)');
+    ctx.fillStyle=veil; ctx.fillRect(0,0,420,740);
+    poly([[178,190],[242,190],[420,740],[0,740]],'rgba(224,195,155,.26)');
+    poly([[172,190],[178,190],[0,740],[0,670]],'rgba(213,188,155,.18)');
+    poly([[242,190],[248,190],[420,670],[420,740]],'rgba(213,188,155,.18)');
+    for(let i=0;i<12;i++){
+      const z=1-((i/12+t)%1), p=project(z,0.5), p2=project(z-.025,0.5), p3=project(z,1.5), p4=project(z-.025,1.5);
+      ctx.strokeStyle='rgba(255,252,238,.92)'; ctx.lineWidth=1+p.s*3; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
+    }
+    // Stage label
+    ctx.fillStyle='rgba(33,34,53,.55)'; ctx.fillRect(12,18,132,30);
+    text(stage.name,78,33,12,'#fff6d6');
+    return;
+  }
+
   if(!bgCache[map]){
     const c=document.createElement('canvas'); c.width=420; c.height=740;
     const old=ctx; ctx=c.getContext('2d'); staticBackground(); ctx=old; bgCache[map]=c;
   }
   ctx.drawImage(bgCache[map],0,0);
-  // track lane lines
   for(let i=0;i<12;i++){
     const z=1-((i/12+t)%1), p=project(z,0.5), p2=project(z-.025,0.5), p3=project(z,1.5), p4=project(z-.025,1.5);
     ctx.strokeStyle='#e7d8b7'; ctx.lineWidth=1+p.s*3; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
   }
 
-  if(map===0){
-    // Campus: drifting petals / leaves and small birds
-    for(let i=0;i<8;i++){
-      const px=(t*55+i*57)%520-50, py=80+((i*73+t*22)%250), rot=(t*2+i)%6.28;
-      ctx.save(); ctx.translate(px,py); ctx.rotate(rot); ctx.fillStyle=i%2?'rgba(255,185,210,.75)':'rgba(180,230,120,.75)';
-      ctx.beginPath(); ctx.ellipse(0,0,8,4,0,0,Math.PI*2); ctx.fill();
-      ctx.restore();
-    }
-    for(let i=0;i<3;i++){
-      const x=55+i*40+t*14%420, y=95+i*12;
-      ctx.strokeStyle='rgba(80,95,110,.55)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+7,y-6,x+14,y); ctx.moveTo(x+14,y); ctx.quadraticCurveTo(x+21,y-6,x+28,y); ctx.stroke();
-    }
-  } else if(map===1){
-    // Harbour: water sparkles outside the running track, rotating wheel spokes
+  if(map===1){
     for(let i=0;i<16;i++){
       const sx=(i*31+t*18)%420, sy=372+(i%5)*8+Math.sin(t*3+i)*2;
       if(Math.abs(sx-210)>32+178*(sy-190)/550+8) circle(sx,sy,1.8+(i%3)*.4,'rgba(255,255,255,.35)');
@@ -329,7 +359,6 @@ function background(t){
     for(let a=0;a<8;a++){ let ang=a*Math.PI/4; ctx.strokeStyle='rgba(255,248,220,.75)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*22,Math.sin(ang)*22); ctx.stroke(); }
     ctx.restore();
   } else {
-    // Mong Kok: blinking neon, floating hologram particles, animated sign glow
     for(let i=0;i<6;i++){
       const x=14+i*64, y=90+(i%3)*24, on=((Math.floor(t*5)+i)%2===0);
       ctx.strokeStyle=on?(i%2?'#68f5ff':'#ff87c0'):'rgba(120,120,160,.28)'; ctx.lineWidth=2.4;
@@ -343,14 +372,11 @@ function background(t){
     ctx.strokeStyle='rgba(120,235,255,.15)';
     for(let i=0;i<8;i++){ ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(0,145+i*11+Math.sin(t*2+i)*3); ctx.lineTo(420,125+i*11+Math.sin(t*2+i)*3); ctx.stroke(); }
   }
-
-  // existing side-depth props, kept outside center track
   for(let i=0;i<5;i++){
     const q=((i/5+t*.65)%1), y=200+q*q*470, s=.2+q*.85;
     for(const side of [-1,1]){
       const x=210+side*(45+q*q*202);
-      if(map===0){ rect(x-4*s,y-70*s,8*s,70*s,'#775b45'); circle(x,y-75*s,27*s,'#418b69'); circle(x-12*s,y-62*s,20*s,'#65aa74'); }
-      else if(map===1){ rect(x-3*s,y-60*s,6*s,60*s,'#39495e'); circle(x,y-60*s,8*s,'#ffe7aa'); ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1.5*s; ctx.beginPath(); ctx.moveTo(x-20*s,y-8*s); ctx.lineTo(x+20*s,y-8*s); ctx.stroke(); }
+      if(map===1){ rect(x-3*s,y-60*s,6*s,60*s,'#39495e'); circle(x,y-60*s,8*s,'#ffe7aa'); ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1.5*s; ctx.beginPath(); ctx.moveTo(x-20*s,y-8*s); ctx.lineTo(x+20*s,y-8*s); ctx.stroke(); }
       else { rect(x-18*s,y-80*s,36*s,68*s,side===1?'#195b75':'#7c315d'); ctx.strokeStyle=side===1?'#64e5e0':'#ff88bb'; ctx.lineWidth=2*s; ctx.strokeRect(x-18*s,y-80*s,36*s,68*s); text(side===1?'旺角':'電玩',x,y-46*s,12*s,'#fff1d2'); }
     }
   }
@@ -408,26 +434,27 @@ function draw(){
   if(!active) return;
 
   if(state==='intro'){
-    const py=project(.36,1);
-    runner(py.x,py.y-12,.88,t,-1,-1);
-    if(prof.complete&&prof.naturalWidth){ const ph=220, pw=ph*prof.naturalWidth/prof.naturalHeight; ctx.drawImage(prof,210-pw/2,405,pw,ph); }
-    text('別跑！',210,310,34,'#ffea95');
+    background(0);
+    if(introSplash.complete&&introSplash.naturalWidth){
+      drawImageCover(introSplash,0,0,420,740,1);
+    }
+    ctx.fillStyle='rgba(20,18,36,.16)'; ctx.fillRect(0,0,420,740);
     return;
   }
   if(state==='caught'){
+    background(r.travel);
     const pgr=1-(r.caught/(r.caughtLen||1.2));
-    const runnerX=210+Math.sin(pgr*18)*6;
-    const runnerY=590-Math.sin(Math.min(1,pgr)*Math.PI)*26;
-    const profX=85+pgr*86;
-    ctx.fillStyle='rgba(19,18,38,.26)'; ctx.fillRect(0,0,420,740);
-    runner(runnerX,runnerY,.98,t,-1,Math.min(.95,pgr+.12));
-    if(prof.complete&&prof.naturalWidth){
-      const ph=230+Math.sin(pgr*Math.PI)*20,pw=ph*prof.naturalWidth/prof.naturalHeight;
-      ctx.drawImage(prof,profX,405,pw,ph);
+    ctx.fillStyle='rgba(20,18,36,.26)'; ctx.fillRect(0,0,420,740);
+    const img=catchPanels[character];
+    if(img.complete&&img.naturalWidth){
+      const scale=1.02+pgr*.08;
+      const w=420*scale, h=236*scale;
+      ctx.save();
+      ctx.translate(210,370); ctx.rotate(Math.sin(pgr*12)*0.01);
+      ctx.drawImage(img,-w/2,-h/2,w,h);
+      ctx.restore();
     }
-    for(let i=0;i<4;i++){ circle(210+(i-1.5)*24,420+Math.sin(t*12+i)*8,8+i*2,'rgba(255,226,138,.18)'); }
-    text('CAUGHT!',210,286,54,'#ffea95');
-    text('嘿嘿！抓到你了！',210,336,26,'#fff7d9');
+    text('Hehe! I caught you!',210,102,30,'#fff7d9');
     return;
   }
 

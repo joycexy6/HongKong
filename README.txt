@@ -8,3 +8,11 @@ New in v2.0:
 - Polished results screen UI.
 - Harbour map still has no interfering boats.
 Audio uses assets/audio/stop.mp3 and assets/audio/catch.mp3.
+
+
+Update v2.1:
+- Approved uploaded audio replaced intro/catch voice lines.
+- Intro screen now uses the provided "Don't run!!!" splash art.
+- Result screen now uses the provided caught-art panels for each runner.
+- HKU campus map cycles through 4 provided HKU scenes: corridor -> canteen -> red wall -> main building -> loop.
+- Speed and obstacle pacing kept from v2.0.
