@@ -16,3 +16,10 @@ Update v2.1:
 - Result screen now uses the provided caught-art panels for each runner.
 - HKU campus map cycles through 4 provided HKU scenes: corridor -> canteen -> red wall -> main building -> loop.
 - Speed and obstacle pacing kept from v2.0.
+
+
+Update v2.2:
+- Intro splash now uses contain-fit on mobile so the full “Don't run!!!” title is visible.
+- Fixed catch voice playback fallback for the “Hehe! I caught you!” line.
+- HKU campus track is now visually integrated into each stage background instead of feeling like a floating overlay.
+- Speed and obstacle pacing unchanged from v2.1.

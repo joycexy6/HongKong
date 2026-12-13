@@ -71,7 +71,7 @@ const voiceClips={stop:new Audio('assets/audio/stop.mp3'),catch:new Audio('asset
 for(const clip of Object.values(voiceClips)){clip.preload='auto';clip.volume=.9;}
 function stopVoice(){for(const clip of Object.values(voiceClips)){clip.pause();clip.currentTime=0;}if(window.speechSynthesis)window.speechSynthesis.cancel();}
 function speakLine(text){if(!sound||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1;window.speechSynthesis.speak(u);}catch(e){}}
-function playLine(key,text){if(!sound)return;stopVoice();const clip=voiceClips[key];clip.play().catch(()=>{if(sound&&((key==='stop'&&['intro','count','run'].includes(state))||(key==='catch'&&state==='end')))speakLine(text);});}
+function playLine(key,text){if(!sound)return;stopVoice();const clip=voiceClips[key];clip.currentTime=0;clip.play().catch(()=>{if(sound&&((key==='stop'&&['intro','count','run'].includes(state))||(key==='catch'&&['caught','end'].includes(state))))speakLine(text);});}
 const sayStop=()=>playLine('stop',"Don't run!!!");
 const sayCatch=()=>playLine('catch','Hehe! I caught you!');
 
@@ -101,6 +101,7 @@ function help(){
 }
 
 function start(){
+  for(const clip of Object.values(voiceClips)){ try{clip.load()}catch(e){} }
   run={t:0,dist:0,score:0,coins:0,hp:3,lane:1,x:1,jump:0,slide:0,objects:[],spawn:.40,travel:0,hudTime:0,buffer:null,shield:equip.includes(1)?1:0,inv:equip.includes(4)?8:0,boost:{},hit:0,streak:0,slow:0,notice:'',noticeTime:0,intro:1.8,count:.65,prof:4.8,oldState:'run',caught:0,caughtLen:1.2};
   state='intro'; panel.hidden=true; hud.hidden=false; controls.hidden=true; last=performance.now();
   $('#runnerAvatar').src=charArt[character]; $('#runnerName').textContent=chars[character][0]; $('#runnerSkill').textContent=chars[character][1];
@@ -272,12 +273,26 @@ function drawImageCover(img,x,y,w,h,alpha=1){
   ctx.restore();
   return true;
 }
+function drawImageContain(img,x,y,w,h,alpha=1,bg='#1f2444'){
+  if(!img||!img.complete||!img.naturalWidth) return false;
+  const iw=img.naturalWidth, ih=img.naturalHeight;
+  const scale=Math.min(w/iw,h/ih);
+  const dw=iw*scale, dh=ih*scale;
+  const dx=x+(w-dw)/2, dy=y+(h-dh)/2;
+  ctx.save();
+  ctx.globalAlpha=1;
+  ctx.fillStyle=bg; ctx.fillRect(x,y,w,h);
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img,dx,dy,dw,dh);
+  ctx.restore();
+  return true;
+}
 function campusStageState(){
   const dist=run?run.dist:0;
   const seg=320;
   const idx=Math.floor(dist/seg)%4;
   const prog=(dist%seg)/seg;
-  return {idx,prog,name:['HKU Corridor','HKU Canteen','HKU Red Wall','Main Building'][idx]};
+  return {idx,prog,name:['HKU Corridor','HKU Canteen','HKU Red Wall','Main Building'][idx],surface:['corridor','canteen','redwall','main'][idx]};
 }
 
 function rect(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
@@ -291,50 +306,37 @@ function staticBackground(){
   g.addColorStop(0,m[4]); g.addColorStop(.55,m[5]); g.addColorStop(1,m[5]);
   ctx.fillStyle=g; ctx.fillRect(0,0,420,740);
   if(map===0){
-    // campus stage images are drawn dynamically in background() so we just keep a soft base here
-    return;
-  }
-  if(map===2){ circle(315,112,40,'#f5b6ea'); circle(315,112,22,'#ffe9fb'); } else { circle(310,112,38,'#fff4c2'); }
-
-  if(map===1){
-    rect(0,210,420,530,'#6fb4cf'); rect(0,355,420,385,'#63a5c1');
-    const skyline=[28,62,46,120,84,52,65,140,40,88,96]; let x=0;
-    skyline.forEach((w,i)=>{ const h=90+(i*37%120); rect(x,210-h,w,h,m[6]); for(let j=210-h+12;j<208;j+=16){ rect(x+5,j,4,6,'#f0d9b2'); if(w>50) rect(x+w-12,j,4,6,'#f0d9b2'); } x+=w-4; });
-    rect(282,44,26,164,'#4d5a7a'); rect(289,28,12,22,'#4d5a7a'); ctx.strokeStyle='#dbe8ff'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(295,28); ctx.lineTo(295,12); ctx.stroke();
-    circle(90,183,28,'#f9f2d8'); circle(90,183,22,'#4f6d87');
-    for(let a=0;a<8;a++){ const ang=a*Math.PI/4; ctx.strokeStyle='#f9f2d8'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(90,183); ctx.lineTo(90+Math.cos(ang)*22,183+Math.sin(ang)*22); ctx.stroke(); }
-    for(let i=0;i<10;i++){ ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,377+i*7); ctx.lineTo(420,377+i*7+Math.sin(i)*3); ctx.stroke(); }
-  } else if(map===2){
-    const cols=['#2e245a','#4b2d78','#243a76','#552a67'];
-    for(let i=0;i<12;i++){ const x=i*38-10,w=34+(i%3)*6,h=150+(i*43%120); rect(x,205-h,w,h,cols[i%cols.length]); for(let j=205-h+14;j<202;j+=18){ rect(x+4,j,7,7,i%2?'#69f1ff':'#ff9dd0'); rect(x+w-12,j,7,7,i%2?'#ffe374':'#8ef6ff'); } }
-    for(let i=0;i<5;i++){ const x=i*78+10; rect(x,92,52,16,i%2?'#15394f':'#5a2452'); ctx.strokeStyle=i%2?'#66eff4':'#ff75bb'; ctx.lineWidth=2; ctx.strokeRect(x,92,52,16); text(i%2?'NEON':'夜市',x+26,100,10,'#fff6d2'); }
-    for(let i=0;i<9;i++){ ctx.strokeStyle='rgba(85,227,255,.11)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,150+i*9); ctx.lineTo(420,130+i*9); ctx.stroke(); }
-  }
-  poly([[178,190],[242,190],[420,740],[0,740]],m[7]);
-  poly([[172,190],[178,190],[0,740],[0,670]],'#d5bc9b');
-  poly([[242,190],[248,190],[420,670],[420,740]],'#d5bc9b');
-}
-const bgCache=[];
-function background(t){
-  if(map===0){
     ctx.fillStyle='#d8eef7'; ctx.fillRect(0,0,420,740);
     const stage=campusStageState();
     const next=(stage.idx+1)%4;
-    // Cross-fade near the end of each segment to suggest movement between HKU areas.
     drawImageCover(hkuStages[stage.idx],0,0,420,740,1);
     if(stage.prog>.86) drawImageCover(hkuStages[next],0,0,420,740,(stage.prog-.86)/.14);
-    // Slight readability veil behind the far track area.
-    const veil=ctx.createLinearGradient(0,0,0,740);
-    veil.addColorStop(0,'rgba(255,255,255,.10)'); veil.addColorStop(.35,'rgba(255,255,255,.03)'); veil.addColorStop(1,'rgba(255,255,255,.0)');
-    ctx.fillStyle=veil; ctx.fillRect(0,0,420,740);
-    poly([[178,190],[242,190],[420,740],[0,740]],'rgba(224,195,155,.26)');
-    poly([[172,190],[178,190],[0,740],[0,670]],'rgba(213,188,155,.18)');
-    poly([[242,190],[248,190],[420,670],[420,740]],'rgba(213,188,155,.18)');
-    for(let i=0;i<12;i++){
-      const z=1-((i/12+t)%1), p=project(z,0.5), p2=project(z-.025,0.5), p3=project(z,1.5), p4=project(z-.025,1.5);
-      ctx.strokeStyle='rgba(255,252,238,.92)'; ctx.lineWidth=1+p.s*3; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
+    // integrated stage-specific running surface
+    const surf={
+      corridor:{fill:'rgba(179,190,208,.38)',edge:'rgba(100,118,145,.34)',line:'rgba(255,255,255,.92)'},
+      canteen:{fill:'rgba(214,186,145,.34)',edge:'rgba(157,117,86,.28)',line:'rgba(255,248,229,.9)'},
+      redwall:{fill:'rgba(191,124,100,.28)',edge:'rgba(126,70,56,.24)',line:'rgba(255,236,220,.88)'},
+      main:{fill:'rgba(167,168,176,.32)',edge:'rgba(94,97,107,.28)',line:'rgba(250,250,250,.9)'}
+    }[stage.surface];
+    poly([[174,190],[246,190],[420,740],[0,740]],surf.fill);
+    poly([[168,190],[174,190],[0,740],[0,690]],surf.edge);
+    poly([[246,190],[252,190],[420,690],[420,740]],surf.edge);
+    // lane lines embedded into the scene
+    for(let i=0;i<13;i++){
+      const z=1-((i/13+t)%1), p=project(z,0.5), p2=project(z-.028,0.5), p3=project(z,1.5), p4=project(z-.028,1.5);
+      ctx.strokeStyle=surf.line; ctx.lineWidth=.8+p.s*2.8; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
     }
-    // Stage label
+    // subtle surface texture to feel like part of each location
+    for(let i=0;i<9;i++){
+      const z=1-((i/9+t*.6)%1), pL=project(z,0.02), pR=project(z,1.98);
+      ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=1+pL.s*1.2; ctx.beginPath(); ctx.moveTo(pL.x,pL.y); ctx.lineTo(pR.x,pR.y); ctx.stroke();
+    }
+    if(stage.idx===3){
+      // hint of escalator / stair rhythm on main building segment
+      for(let i=0;i<7;i++){
+        const y=470+i*26; ctx.strokeStyle='rgba(255,255,255,.11)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(120+i*3,y); ctx.lineTo(300-i*3,y); ctx.stroke();
+      }
+    }
     ctx.fillStyle='rgba(33,34,53,.55)'; ctx.fillRect(12,18,132,30);
     text(stage.name,78,33,12,'#fff6d6');
     return;
@@ -436,9 +438,10 @@ function draw(){
   if(state==='intro'){
     background(0);
     if(introSplash.complete&&introSplash.naturalWidth){
-      drawImageCover(introSplash,0,0,420,740,1);
+      drawImageContain(introSplash,0,0,420,740,1,'#23274a');
     }
-    ctx.fillStyle='rgba(20,18,36,.16)'; ctx.fillRect(0,0,420,740);
+    // subtle frame so the full "Don't run!!!" text stays visible on mobile
+    ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=10; ctx.strokeRect(8,8,404,724);
     return;
   }
   if(state==='caught'){
@@ -454,7 +457,7 @@ function draw(){
       ctx.drawImage(img,-w/2,-h/2,w,h);
       ctx.restore();
     }
-    text('Hehe! I caught you!',210,102,30,'#fff7d9');
+    text('Hehe! I caught you!',210,96,28,'#fff7d9');
     return;
   }
 
