@@ -24,3 +24,5 @@ Update v2.3:
 - During game over, the caught image displays for about 1.35 seconds with the approved “Hehe I caught you!” voice, then the result page appears.
 - Improved the HKU map so the route feels more embedded into the corridor / canteen / red-wall / main-building scenes while preserving speed and obstacle behavior.
 - Cache-busting updated to v=23.
+
+V2.4: restore independent background function and cache names; preserve V2.3 gameplay.
