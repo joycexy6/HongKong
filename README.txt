@@ -26,3 +26,10 @@ Update v2.3:
 - Cache-busting updated to v=23.
 
 V2.4: restore independent background function and cache names; preserve V2.3 gameplay.
+
+
+Update v2.5:
+- Reworked the HKU campus map integration using the updated HKU scene images.
+- The campus route now uses a subtler floor-embedded track style so it no longer looks like a large overlay floating over the buildings.
+- Stage rotation remains: corridor -> canteen -> red wall -> main building -> loop.
+- Speed, obstacles, intro/caught sequences, and other maps remain unchanged.
