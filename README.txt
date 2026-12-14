@@ -16,3 +16,11 @@ Update v2.1:
 - Result screen now uses the provided caught-art panels for each runner.
 - HKU campus map cycles through 4 provided HKU scenes: corridor -> canteen -> red wall -> main building -> loop.
 - Speed and obstacle pacing kept from v2.0.
+
+
+Update v2.3:
+- Replaced the intro splash with a new mobile-friendly Don't run poster.
+- Replaced all 4 caught images with new mobile-friendly portraits.
+- During game over, the caught image displays for about 1.35 seconds with the approved “Hehe I caught you!” voice, then the result page appears.
+- Improved the HKU map so the route feels more embedded into the corridor / canteen / red-wall / main-building scenes while preserving speed and obstacle behavior.
+- Cache-busting updated to v=23.
