@@ -1,8 +1,4 @@
-Hong Kong Rush V3.0
+V2.6: restored V2.4 engine; campus ground plane and side scenery rebuilt. Upload all files to repository root.
+V2.7: Harbour: Central / Tsim Sha Tsui / Stanley. Night: Mong Kok / Lan Kwai Fong / Temple Street. Each rotates every 320 distance units. Campus and gameplay unchanged. Upload all files to repository root.
 
-Upload all extracted files to the existing HongKong repository root.
-Open the existing GitHub Pages URL after deployment.
-
-V3.0 visual-only update: ten continuous scene artworks, aligned to the unchanged road projection; no cropped landmark panels. The three new night concepts are used for Mong Kok, Lan Kwai Fong and Temple Street. Stage length, gameplay, controls, audio, scoring and UI are unchanged.
-
-V3.1: road-aligned scene artwork; campus landmarks shifted toward roadside, harbour and night perspective remapped. All gameplay parameters unchanged.
+V2.9: ten rotating landmark scenes, original illustration details clipped to side scenery, open central horizon, no location labels. Gameplay unchanged from V2.7.
