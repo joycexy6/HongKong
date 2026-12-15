@@ -1,6 +1,4 @@
-Hong Kong Rush V3.0
+Hong Kong Rush v3.2
+Upload all files to the existing GitHub Pages repository root.
 
-Upload all extracted files to the existing HongKong repository root.
-Open the existing GitHub Pages URL after deployment.
-
-V3.0 visual-only update: ten continuous scene artworks, aligned to the unchanged road projection; no cropped landmark panels. The three new night concepts are used for Mong Kok, Lan Kwai Fong and Temple Street. Stage length, gameplay, controls, audio, scoring and UI are unchanged.
+Map visual update only: original artwork elements use uniform scaling, translation, silhouette masks, and a common sky. New paving and waterfront geometry share the existing track projection. All ten scenes, distance-based scene changes, movement, speed, scoring, controls and audio remain unchanged. Some source details are cropped to preserve proportions and unobstructed lanes.
