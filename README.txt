@@ -1,3 +1,8 @@
-Hong Kong Rush V3.3
-Upload all files and assets to the GitHub Pages repository root.
-Ten newly drawn perspective-based scenes, using shared road geometry and original landmark references. No image collage or stretching. Gameplay JS is identical to V3.2 except for scene asset names.
+Hong Kong Rush V3.0
+
+Upload all extracted files to the existing HongKong repository root.
+Open the existing GitHub Pages URL after deployment.
+
+V3.0 visual-only update: ten continuous scene artworks, aligned to the unchanged road projection; no cropped landmark panels. The three new night concepts are used for Mong Kok, Lan Kwai Fong and Temple Street. Stage length, gameplay, controls, audio, scoring and UI are unchanged.
+
+V3.1: road-aligned scene artwork; campus landmarks shifted toward roadside, harbour and night perspective remapped. All gameplay parameters unchanged.
