@@ -7,3 +7,2402 @@
 
 #panel[data-screen=menu]{justify-content:flex-start;gap:10px;padding-top:max(14px,env(safe-area-inset-top))}#panel[data-screen=menu] .covercard{flex-shrink:0;border-radius:24px;overflow:hidden}#panel[data-screen=menu] .coverart{width:100%;height:clamp(280px,50dvh,460px);aspect-ratio:auto;object-fit:cover;object-position:center top}#panel[data-screen=menu] h1{font-size:clamp(32px,8vw,56px);line-height:.95;margin-top:2px}#panel[data-screen=menu] p{font-size:15px;line-height:1.4}#panel[data-screen=menu] button{flex-shrink:0}#panel[data-screen=menu] small{font-size:12px}.result-actions{display:flex;flex-direction:column;gap:10px}.result-actions button{width:100%}#panel[data-screen=end]{justify-content:flex-start;gap:12px;padding-top:max(18px,env(safe-area-inset-top));text-align:center}.result-head p{margin:0 auto;max-width:34ch}.catch-scene{height:clamp(180px,30dvh,250px)}.caught-runner{left:6%;bottom:4%;width:40%;height:82%;object-fit:cover;transform:rotate(-7deg)}.catch-prof{right:2%;bottom:0;height:100%;max-width:54%;object-fit:contain}.catch-label{font-size:14px}.result-score{padding:12px;border-radius:18px;background:linear-gradient(180deg,#ffffff12,#ffffff07)}.result-score small{letter-spacing:1.5px;color:#f6d88d}.result-score h1{margin:4px 0 6px;font-size:clamp(42px,12vw,72px)}.result-score strong{display:inline-block;background:#4b345f;border:1px solid #ffffff24;border-radius:999px;padding:6px 12px;margin-top:2px}.record{font-size:13px}.result-stats{gap:8px}.result-stats div{padding:12px 6px;background:linear-gradient(180deg,#ffffff11,#ffffff08);border:1px solid #ffffff18}.result-stats b{font-weight:900}
 .catch-scene.poster{background:linear-gradient(180deg,#6a4c79,#302542);padding:0}.catch-poster{width:100%;height:100%;object-fit:cover;display:block}.catch-scene.poster .catch-label{top:10px;left:10px;background:#ffe07c;color:#56293a;font-size:13px;padding:6px 10px;border-radius:10px}
+#panel[data-screen=menu] {
+  padding: 0;
+  overflow: hidden;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  background: #17142e;
+}
+
+.menuScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 24px 12.5%;
+}
+
+.menuBgFull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.menuBox {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 16px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(34, 28, 74, 0.9), rgba(22, 18, 52, 0.94));
+  border: 2px solid rgba(125, 148, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.menuBox::before,
+.menuBox::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #f6c445;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.menuBox::before {
+  top: -4px;
+  left: -4px;
+  border-width: 3px 0 0 3px;
+  border-radius: 6px 0 0 0;
+}
+
+.menuBox::after {
+  bottom: -4px;
+  right: -4px;
+  border-width: 0 3px 3px 0;
+  border-radius: 0 0 6px 0;
+}
+
+.menuBestBadge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a467a, #242b52);
+  border: 1.5px solid rgba(255, 214, 102, 0.75);
+  color: #ffe58f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+#panel[data-screen=menu] button.gameBtn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+#panel[data-screen=menu] button.gameBtnStart {
+  background: linear-gradient(180deg, #ffd859, #f59f16);
+  color: #261808;
+  border: 2px solid #fff0a8;
+  box-shadow: 0 5px 0 #b86605, 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+#panel[data-screen=menu] button.gameBtnStart:hover {
+  filter: brightness(1.05);
+}
+
+#panel[data-screen=menu] button.gameBtnStart:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b86605, 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+#panel[data-screen=menu] button.gameBtnHelp {
+  background: linear-gradient(180deg, #38c9ff, #0c78d4);
+  color: #ffffff;
+  border: 2px solid #a8ebff;
+  box-shadow: 0 5px 0 #074c8a, 0 8px 16px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#panel[data-screen=menu] button.gameBtnHelp:hover {
+  filter: brightness(1.05);
+}
+
+#panel[data-screen=menu] button.gameBtnHelp:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #074c8a, 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* =================================
+   CHARACTER SELECTION SCREEN
+================================= */
+
+#panel[data-screen="characters"] {
+  padding: 0;
+  overflow: hidden;
+  background: #211c3b;
+  display: block;
+}
+
+.character-select-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.character-select-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
+/* Character selection clickable areas */
+
+.character-hotspots {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  top: 76%;
+  height: 11%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.character-hotspot {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+}
+
+/* NEXT: GEAR UP clickable area */
+
+.next-gear-hotspot {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  top: 88%;
+  height: 9%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+}
+
+/* Back button */
+
+.character-back {
+  position: absolute;
+  top: 2%;
+  left: 4%;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #302747cc;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  z-index: 5;
+}
+
+/* Touch feedback */
+
+.character-hotspot:active,
+.next-gear-hotspot:active {
+  background: #ffffff20;
+}
+
+
+/* ==================================
+   GEAR UP SCREEN
+================================== */
+
+#panel[data-screen="gear"] {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 25, 55, 0.48),
+      rgba(35, 24, 57, 0.78)
+    ),
+    url("./assets/hku_redwall.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: max(20px, env(safe-area-inset-top))
+           16px
+           max(24px, env(safe-area-inset-bottom));
+
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+/* Heading - move down */
+
+.gear-heading {
+  text-align: center;
+  margin-top: clamp(24px, 5vh, 48px);
+  margin-bottom: 4px;
+}
+
+.gear-heading .tag {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.gear-heading h2 {
+  font-size: clamp(36px, 9vw, 48px);
+  font-weight: 1000;
+  color: #ffda70;
+  text-shadow: 3px 4px #53304d;
+  letter-spacing: 1px;
+}
+
+.gear-heading p {
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* Budget + Loadout */
+
+.gear-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.budget-box,
+.loadout-box {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(69, 46, 91, 0.96),
+    rgba(36, 27, 62, 0.96)
+  );
+
+  border: 1px solid #c1a2df88;
+  box-shadow: 0 5px 12px #0005;
+}
+
+.budget-box > span,
+.loadout-box > span {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: #c7f4ed;
+  letter-spacing: 1px;
+}
+
+.budget-box strong,
+.loadout-box strong {
+  display: block;
+  font-size: clamp(17px, 4.5vw, 24px);
+  font-weight: 1000;
+  color: #ffda70;
+  margin: 4px 0 8px;
+}
+
+/* Budget bar */
+
+.budget-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #21172f;
+  overflow: hidden;
+}
+
+.budget-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #ffe76d,
+    #ffad28
+  );
+  transition: width .25s ease;
+}
+
+/* Loadout slots */
+
+.loadout-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.loadout-slot {
+  height: 54px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: #241b3d;
+  border: 1px solid #a984c8;
+}
+
+.loadout-slot.empty {
+  color: #c8a9e9;
+}
+
+.empty-plus {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.loadout-slot small {
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.loadout-slot.filled img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.loadout-slot.filled span {
+  max-width: 100%;
+  font-size: 8px;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Section title */
+
+.gear-section-title {
+  text-align: center;
+  color: #ffda70;
+  font-size: 17px;
+  font-weight: 1000;
+  margin: 5px 0 2px;
+  text-shadow: 2px 2px #432644;
+}
+
+/* Six gear cards */
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gear-card {
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 3px;
+
+  border: 2px solid #bba0d080;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(93, 66, 112, 0.96),
+    rgba(48, 36, 72, 0.97)
+  );
+
+  box-shadow: 0 5px 12px #0004;
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .15s ease;
+}
+
+/* Large centered item image */
+
+.gear-art {
+  width: 100%;
+  height: clamp(76px, 11vh, 112px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gear-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #0005);
+}
+
+/* Centered descriptions */
+
+.gear-name {
+  display: block;
+  color: white;
+  font-size: clamp(12px, 3.5vw, 16px);
+  font-weight: 1000;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.gear-price {
+  color: #ffdc55;
+  font-size: 14px;
+  font-weight: 1000;
+  text-align: center;
+}
+
+.gear-description {
+  color: #bff2eb;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.25;
+  min-height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Equip button appearance */
+
+.gear-action {
+  display: block;
+  width: 100%;
+  padding: 8px 3px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    180deg,
+    #b95aff,
+    #7025a9
+  );
+
+  border: 1px solid #e4a5ff;
+  color: white;
+  font-size: 12px;
+  font-weight: 1000;
+  text-align: center;
+}
+
+/* Selected = Yellow */
+
+.gear-card.equipped {
+  border: 3px solid #ffdf59;
+
+  background: linear-gradient(
+    145deg,
+    rgba(116, 77, 125, 0.98),
+    rgba(64, 42, 83, 0.98)
+  );
+
+  box-shadow:
+    0 0 12px #ffda70,
+    0 5px 14px #0005;
+}
+
+.gear-card.equipped .gear-action {
+  background: linear-gradient(
+    180deg,
+    #ffe87a,
+    #ffb72e
+  );
+
+  border-color: #fff1a6;
+  color: #34203d;
+}
+
+/* Disabled items */
+
+.gear-card:disabled {
+  opacity: 0.38;
+  filter: grayscale(.5);
+  cursor: not-allowed;
+}
+
+/* Press animation */
+
+.gear-card:not(:disabled):active {
+  transform: scale(.96);
+}
+
+/* NEXT MAP */
+
+#panel[data-screen="gear"] > button.primary {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 4px;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    180deg,
+    #ffe47a,
+    #ffb52f
+  );
+
+  color: #30203f;
+  border: 2px solid #fff0a7;
+  box-shadow: 0 5px 0 #b96e25;
+
+  font-size: 20px;
+  font-weight: 1000;
+}
+
+#panel[data-screen="gear"] > button.primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b96e25;
+}
+
+/* Small mobile screens */
+
+@media (max-height: 750px) {
+  .gear-heading {
+    margin-top: 12px;
+  }
+
+  .gear-art {
+    height: 70px;
+  }
+
+  .gear-card {
+    padding: 6px;
+  }
+
+  .gear-action {
+    padding: 6px 3px;
+  }
+
+  .loadout-slot {
+    height: 45px;
+  }
+}
+
+/* =====================================
+   GEAR UP - FIT EVERYTHING ON ONE SCREEN
+===================================== */
+
+#panel[data-screen="gear"] {
+    padding: max(8px, env(safe-area-inset-top))
+             10px
+             max(8px, env(safe-area-inset-bottom));
+
+    gap: 5px;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+/* Heading */
+#panel[data-screen="gear"] .gear-heading {
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+#panel[data-screen="gear"] .gear-heading .tag {
+    font-size: 10px;
+    margin-bottom: 3px;
+}
+
+#panel[data-screen="gear"] .gear-heading h2 {
+    font-size: clamp(26px, 7vw, 36px);
+}
+
+#panel[data-screen="gear"] .gear-heading p {
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* Budget and Loadout */
+#panel[data-screen="gear"] .gear-status {
+    gap: 6px;
+}
+
+#panel[data-screen="gear"] .budget-box,
+#panel[data-screen="gear"] .loadout-box {
+    padding: 7px;
+    border-radius: 12px;
+}
+
+#panel[data-screen="gear"] .budget-box strong,
+#panel[data-screen="gear"] .loadout-box strong {
+    font-size: 17px;
+    margin: 2px 0 5px;
+}
+
+#panel[data-screen="gear"] .loadout-slot {
+    height: 38px;
+}
+
+/* Section title */
+#panel[data-screen="gear"] .gear-section-title {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+/* Six items: 3 columns x 2 rows */
+#panel[data-screen="gear"] .gear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Smaller item frames */
+#panel[data-screen="gear"] .gear-card {
+    min-height: 0;
+    padding: 5px 4px;
+    gap: 2px;
+    border-radius: 12px;
+    border-width: 1px;
+}
+
+/* Smaller item pictures */
+#panel[data-screen="gear"] .gear-art {
+    height: clamp(38px, 8vh, 58px);
+    flex-shrink: 0;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+    width: 85%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Item names */
+#panel[data-screen="gear"] .gear-name {
+    font-size: clamp(10px, 2.8vw, 13px);
+    line-height: 1.1;
+}
+
+/* Prices */
+#panel[data-screen="gear"] .gear-price {
+    font-size: 12px;
+}
+
+/* Descriptions */
+#panel[data-screen="gear"] .gear-description {
+    font-size: 9px;
+    line-height: 1.1;
+    min-height: 0;
+}
+
+/* Equip buttons */
+#panel[data-screen="gear"] .gear-action {
+    padding: 5px 2px;
+    font-size: 10px;
+    border-radius: 12px;
+}
+
+/* NEXT MAP button */
+#panel[data-screen="gear"] > button.primary {
+    min-height: 42px;
+    padding: 7px;
+    margin-top: 2px;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* Extra compact on shorter screens */
+@media (max-height: 650px) {
+    #panel[data-screen="gear"] {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        gap: 3px;
+    }
+
+    #panel[data-screen="gear"] .gear-heading h2 {
+        font-size: 25px;
+    }
+
+    #panel[data-screen="gear"] .gear-art {
+        height: 35px;
+    }
+
+    #panel[data-screen="gear"] .gear-card {
+        padding: 3px;
+    }
+
+    #panel[data-screen="gear"] .gear-description {
+        display: none;
+    }
+
+    #panel[data-screen="gear"] .loadout-slot {
+        height: 32px;
+    }
+}
+
+/* =====================================
+   BIGGER IMAGES, TIGHTER TEXT
+===================================== */
+
+/* Bigger item artwork */
+#panel[data-screen="gear"] .gear-art {
+    height: clamp(55px, 10vh, 76px);
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.12);
+}
+
+/* Tighter item text spacing */
+#panel[data-screen="gear"] .gear-card {
+    justify-content: flex-start;
+    gap: 1px;
+    padding: 5px 5px;
+}
+
+/* Item name */
+#panel[data-screen="gear"] .gear-name {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.05;
+    margin: 0;
+}
+
+/* Price */
+#panel[data-screen="gear"] .gear-price {
+    font-size: 12px;
+    line-height: 1;
+    margin: 0;
+}
+
+/* Description */
+#panel[data-screen="gear"] .gear-description {
+    font-size: 10px;
+    line-height: 1.05;
+    min-height: 0;
+    margin: 0;
+}
+
+/* Equip button */
+#panel[data-screen="gear"] .gear-action {
+    padding: 4px 3px;
+    min-height: 0;
+    line-height: 1.1;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+/* Keep 3 columns x 2 rows */
+#panel[data-screen="gear"] .gear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Short screens */
+@media (max-height: 650px) {
+    #panel[data-screen="gear"] .gear-art {
+        height: 48px;
+    }
+
+    #panel[data-screen="gear"] .gear-art img {
+        transform: scale(1.08);
+    }
+
+    #panel[data-screen="gear"] .gear-description {
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================
+   GEAR UP - SQUARE BIG IMAGES
+   COMPACT CARDS + BETTER TEXT SPACING
+===================================== */
+
+/* Smaller cards with less padding */
+#panel[data-screen="gear"] .gear-card {
+    padding: 4px 4px;
+    gap: 3px;
+    justify-content: flex-start;
+    border-radius: 12px;
+}
+
+/* Bigger square item images */
+#panel[data-screen="gear"] .gear-art {
+    width: clamp(64px, 18vw, 88px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    margin: 0 auto 2px;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.08);
+}
+
+/* Text spacing slightly increased */
+#panel[data-screen="gear"] .gear-name {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.2;
+    margin: 1px 0;
+}
+
+#panel[data-screen="gear"] .gear-price {
+    font-size: 12px;
+    line-height: 1.2;
+    margin: 1px 0;
+}
+
+#panel[data-screen="gear"] .gear-description {
+    font-size: 10px;
+    line-height: 1.2;
+    min-height: 0;
+    margin: 1px 0;
+}
+
+/* Compact Equip button */
+#panel[data-screen="gear"] .gear-action {
+    padding: 4px 3px;
+    font-size: 10px;
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+/* Keep six items in 3 x 2 layout */
+#panel[data-screen="gear"] .gear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Short screen adjustment */
+@media (max-height: 650px) {
+    #panel[data-screen="gear"] .gear-art {
+        width: 60px;
+    }
+
+    #panel[data-screen="gear"] .gear-description {
+        font-size: 9px;
+    }
+}
+#panel[data-screen="gear"] .gear-grid {
+  flex: 0 0 auto;
+  grid-template-rows: repeat(2, auto);
+  align-content: start;
+}
+
+#panel[data-screen="gear"] .gear-card {
+  height: fit-content;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 3px 4px;
+  gap: 2px;
+}
+
+#panel[data-screen="gear"] .gear-action {
+  margin-bottom: 0;
+}
+#panel[data-screen="gear"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#panel[data-screen="gear"] .gear-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#panel[data-screen="gear"] .gear-card {
+  align-items: center;
+}
+
+
+/* =================================
+   MAP SELECTION SCREEN
+================================= */
+
+#panel[data-screen="maps"] {
+  background-image: url("assets/hku_redwall.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  overflow: hidden;
+  padding: 18px 12px;
+  gap: 12px;
+}
+
+.map-select-screen {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.map-heading h2 {
+  margin: 5px 0;
+  color: #fff;
+  font-size: clamp(24px, 6vw, 36px);
+  font-weight: 1000;
+  text-shadow: 0 3px 8px #171329;
+}
+
+.map-heading p {
+  margin: 0;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 6px #171329;
+}
+
+/* Carousel */
+
+.map-carousel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.map-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* Individual cards */
+
+.map-card {
+  position: relative;
+  flex: 0 0 auto;
+
+  width: clamp(105px, 25vw, 155px);
+  aspect-ratio: 9 / 16;
+
+  padding: 0;
+  overflow: hidden;
+
+  border: 3px solid rgba(30, 25, 50, .75);
+  border-radius: 16px;
+
+  background: #211d36;
+  opacity: .58;
+
+  transform: scale(.78);
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    opacity .3s ease,
+    box-shadow .3s ease;
+
+  cursor: pointer;
+}
+
+.map-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-card.active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: #ffd34f;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 79, .35),
+    0 0 22px rgba(255, 204, 61, .65);
+  z-index: 2;
+}
+
+.map-card:not(.active) {
+  cursor: pointer;
+}
+
+/* Side arrows */
+
+.map-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 34px;
+  height: 48px;
+
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 12px;
+
+  background: rgba(20, 17, 40, .78);
+  color: white;
+  font-size: 30px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.map-arrow-left {
+  left: 3px;
+}
+
+.map-arrow-right {
+  right: 3px;
+}
+
+/* Map title */
+
+.map-caption h3 {
+  color: #ffd34f;
+  margin: 0;
+  font-size: clamp(17px, 4vw, 23px);
+  font-weight: 1000;
+  text-shadow: 0 2px 6px #171329;
+}
+
+.map-caption span {
+  display: block;
+  margin-top: 4px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Navigation dots */
+
+.map-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.map-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  cursor: pointer;
+}
+
+.map-dot.active {
+  background: #ffd34f;
+  transform: scale(1.35);
+}
+
+/* Confirm button */
+
+.map-confirm {
+  width: min(85%, 280px);
+  margin-top: 5px;
+  font-weight: 1000;
+}
+
+/* Smaller screens */
+
+@media (max-height: 700px) {
+  #panel[data-screen="maps"] {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .map-select-screen {
+    gap: 7px;
+  }
+
+  .map-card {
+    width: clamp(90px, 20vw, 125px);
+  }
+
+  .map-heading p {
+    display: none;
+  }
+}
+
+/* Step 3 heading — match Step 2 */
+.map-heading .tag {
+  /* Use the same tag style as Step 2 */
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.map-heading h2 {
+  /* Match the Step 2 heading style */
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+/* Remove the extra subtitle */
+.map-heading p {
+  display: none;
+}
+
+/* Map name in white */
+.map-caption h3 {
+  color: #fff;
+}
+
+/* ===== STEP 3: MAP SELECTION ===== */
+
+/* Step 3 background */
+#panel[data-screen="maps"] {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 25, 55, 0.48),
+      rgba(35, 24, 57, 0.78)
+    ),
+    url("./assets/hku_redwall.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: max(20px, env(safe-area-inset-top))
+           16px
+           max(24px, env(safe-area-inset-bottom));
+
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+/* CHOOSE YOUR MAP — yellow heading with shadow */
+.map-heading h2 {
+  margin: 5px 0;
+  color: #ffd34f;
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow:
+    0 3px 0 #8b5520,
+    0 5px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Location name — same font style as Choose your gear */
+.map-caption h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(17px, 4vw, 23px);
+  font-weight: 800;
+  text-shadow: 0 2px 6px #171329;
+}
+
+/* Hide Where to run? */
+.map-heading p {
+  display: none;
+}
+
+/* ===== BACK BUTTON ===== */
+
+#panel[data-screen="gear"] .secondary,
+.map-back {
+  background: rgba(30, 25, 55, 0.78);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+#panel[data-screen="gear"] .secondary:hover,
+.map-back:hover {
+  background: rgba(55, 45, 80, 0.95);
+}
+
+/* ===== STEP 3 CONTENT CENTERING ===== */
+
+#panel[data-screen="maps"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#panel[data-screen="maps"] .map-select-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.map-back {
+  width: min(85%, 280px);
+  margin-top: 2px;
+}
+
+/* Step 2 buttons — match Step 3 button width */
+#panel[data-screen="gear"] .primary,
+#panel[data-screen="gear"] .gear-back {
+  width: min(85%, 280px);
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Step 2 Back button */
+#panel[data-screen="gear"] .gear-back {
+  margin-top: 2px;
+  padding: 10px 24px;
+  background: rgba(30, 25, 55, 0.78);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+#panel[data-screen="gear"] .gear-back:hover {
+  background: rgba(55, 45, 80, 0.95);
+}
+
+/* Force Step 2 buttons to have exactly the same width */
+#panel[data-screen="gear"] button[data-go="maps"],
+#panel[data-screen="gear"] button.gear-back {
+  display: block !important;
+  width: min(85%, 280px) !important;
+  max-width: 280px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  flex: 0 0 auto !important;
+}
+
+#panel[hidden],
+#hud[hidden],
+#controls[hidden] {
+  display: none !important;
+}
+
+/* STEP 1 — Back button below CHOOSE YOUR RUNNER */
+#panel[data-screen="characters"] .character-back {
+  position: absolute;
+  top: 17%;
+  left: 4%;
+  right: auto;
+
+  width: auto;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 900;
+
+  background: rgba(30, 25, 55, 0.85);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+
+  z-index: 10;
+  margin: 0;
+}
+
+/* Add left arrow to Step 1 Back button */
+#panel[data-screen="characters"] .character-back::before {
+  content: "←";
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+/* Hide the character profile in the HUD */
+#runnerAvatar,
+#runnerName,
+#runnerSkill {
+  display: none !important;
+}
+
+/* Center the HUD */
+#hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 24px;
+  padding: 14px 12px;
+  box-sizing: border-box;
+}
+
+/* Make score, coins and hearts bigger */
+#score,
+#coins,
+#life {
+  font-size: 25px !important;
+  font-weight: 900;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Coin icon */
+.hud-coin-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Center the item description */
+#effects {
+  width: 100%;
+  text-align: center;
+  font-size: 19px !important;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+/* Large centered HUD */
+#hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  width: 100%;
+  padding: 18px 10px;
+  box-sizing: border-box;
+}
+
+/* Bigger score, coins and hearts */
+#score,
+#coins,
+#life {
+  font-size: 32px !important;
+  font-weight: 900;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Hide character profile */
+#runnerAvatar,
+#runnerName,
+#runnerSkill {
+  display: none !important;
+}
+
+/* Hide the old effects text */
+#effects {
+  display: none !important;
+}
+
+#hud {
+  justify-content: center;
+  text-align: center;
+}
+
+#hud .icon,
+#hud .menu-icon,
+#hud .back-icon {
+  display: none !important;
+}
+
+#runnerBadge {
+  display: none !important;
+}
+
+/* GAME OVER — HKU red wall background + dark filter */
+#panel[data-screen="end"] {
+  position: absolute;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 18, 45, 0.72),
+      rgba(25, 18, 45, 0.86)
+    ),
+    url("./assets/hku_redwall.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: max(18px, env(safe-area-inset-top))
+           16px
+           max(18px, env(safe-area-inset-bottom));
+}
+
+/* 紫色框效果，配合 Step 2 Gear Up 風格 */
+#panel[data-screen="end"] .catch-scene,
+#panel[data-screen="end"] .result-score,
+#panel[data-screen="end"] .result-stats div {
+  border: 2px solid rgba(190, 145, 230, 0.75);
+  background: linear-gradient(
+    145deg,
+    rgba(69, 46, 91, 0.94),
+    rgba(36, 27, 62, 0.96)
+  );
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+}
+
+#panel[data-screen="end"] .result-head h2 {
+  font-size: clamp(22px, 6vw, 32px);
+  line-height: 1.2;
+}
+
+/* Game Over 標題：縮細字體，避免長句太迫 */
+#panel[data-screen="end"] .result-head h2 {
+  font-size: clamp(18px, 4.8vw, 26px);
+  line-height: 1.25;
+  text-align: center;
+  color: #ffcf63;
+  overflow-wrap: anywhere;
+}
+
+/* GAME OVER — center everything */
+#panel[data-screen="end"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 18px 16px;
+  overflow-y: auto;
+}
+
+/* Keep all sections centered */
+#panel[data-screen="end"] .result-head,
+#panel[data-screen="end"] .result-score,
+#panel[data-screen="end"] .result-stats,
+#panel[data-screen="end"] .result-actions {
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Title */
+#panel[data-screen="end"] .result-head h2 {
+  font-size: clamp(18px, 4.8vw, 26px);
+  line-height: 1.25;
+  text-align: center;
+  margin: 4px auto 10px;
+}
+
+/* Taller character image */
+#panel[data-screen="end"] .catch-scene {
+  width: 100%;
+  height: clamp(260px, 42dvh, 360px);
+  margin: 8px auto;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+#panel[data-screen="end"] .catch-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Score centered */
+#panel[data-screen="end"] .result-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Stats centered */
+#panel[data-screen="end"] .result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+
+#panel[data-screen="end"] .result-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* All buttons same yellow style */
+#panel[data-screen="end"] .result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#panel[data-screen="end"] .result-actions button {
+  width: 100%;
+  max-width: 300px;
+  min-height: 46px;
+  background: linear-gradient(180deg, #ffe58a, #f5b936);
+  color: #38264b;
+  border: 2px solid #fff0b5;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+}
+
+#panel[data-screen="end"] .result-actions button:active {
+  transform: scale(.97);
+}
+
+/* Buttons：闊度跟上面紫色框框一致 */
+#panel[data-screen="end"] .result-actions {
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#panel[data-screen="end"] .result-actions button {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Game Over 標題縮細 */
+#panel[data-screen="end"] .result-head h2 {
+  font-size: clamp(15px, 4vw, 21px);
+  line-height: 1.2;
+  white-space: nowrap;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#panel[data-screen="end"] .catch-scene.poster {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+#panel[data-screen="end"] .catch-poster {
+  display: block;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+  border-radius: 16px !important;
+}
+
+#panel[data-screen="maps"] #mapCounter {
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  line-height: 1.3;
+}
+
+
+/* STEP 2 — Larger, fixed-size status boxes */
+#panel[data-screen="gear"] .gear-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+}
+
+#panel[data-screen="gear"] .budget-box,
+#panel[data-screen="gear"] .loadout-box {
+  width: 100%;
+  min-width: 0;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+}
+
+#panel[data-screen="gear"] .budget-box > span,
+#panel[data-screen="gear"] .loadout-box > span {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#panel[data-screen="gear"] .budget-box > strong,
+#panel[data-screen="gear"] .loadout-box > strong {
+  font-size: 23px;
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+/* Budget bar */
+#panel[data-screen="gear"] .budget-track {
+  width: 90%;
+  height: 13px;
+  margin-top: 8px;
+}
+
+/* Inventory slots stay the same size */
+#panel[data-screen="gear"] .loadout-slots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 65px;
+}
+
+#panel[data-screen="gear"] .loadout-slot {
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+}
+
+/* Selected item: image only, larger and centered */
+#panel[data-screen="gear"] .loadout-slot.filled img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+#panel[data-screen="gear"] .loadout-slot.filled span {
+  display: none !important;
+}
+
+/* Empty slot */
+#panel[data-screen="gear"] .loadout-slot.empty {
+  font-size: 13px;
+}
+
+#panel[data-screen="gear"] .loadout-slot.empty .empty-plus {
+  font-size: 28px;
+}
+
+/* Larger item cards and images */
+#panel[data-screen="gear"] .gear-card {
+  min-height: 220px;
+  padding: 12px 8px;
+}
+
+#panel[data-screen="gear"] .gear-art {
+  width: 100%;
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+}
+
+/* Larger text */
+#panel[data-screen="gear"] .gear-name {
+  font-size: 15px;
+}
+
+#panel[data-screen="gear"] .gear-price,
+#panel[data-screen="gear"] .gear-description,
+#panel[data-screen="gear"] .gear-action {
+  font-size: 13px;
+}
+/* =====================================
+   STEP 2 — SIX SQUARE GEAR CARDS
+===================================== */
+
+/* 六個道具：3欄 x 2行，格仔高度配合寬度 */
+#panel[data-screen="gear"] .gear-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(
+    2,
+    calc((min(100vw, 520px) - 32px) / 3)
+  );
+  gap: 6px;
+  flex: 0 0 auto;
+  align-content: start;
+}
+
+/* 正方形道具框 */
+#panel[data-screen="gear"] .gear-card {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 4px;
+  gap: 2px;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* 道具圖片縮細 */
+#panel[data-screen="gear"] .gear-art {
+  width: clamp(30px, 8vw, 44px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: none;
+}
+
+/* 道具名稱 */
+#panel[data-screen="gear"] .gear-name {
+  width: 100%;
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.05;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 價錢 */
+#panel[data-screen="gear"] .gear-price {
+  font-size: clamp(10px, 2.5vw, 12px);
+  line-height: 1;
+  margin: 0;
+}
+
+/* 道具描述：縮成單行 */
+#panel[data-screen="gear"] .gear-description {
+  width: 100%;
+  min-height: 0;
+  display: block;
+  font-size: 9px;
+  line-height: 1.1;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 裝備按鈕 */
+#panel[data-screen="gear"] .gear-action {
+  width: 100%;
+  padding: 3px 2px;
+  min-height: 0;
+  font-size: 10px;
+  line-height: 1.1;
+  margin: 0;
+  border-radius: 10px;
+}
+
+/* =====================================
+   STEP 2 — BIGGER ITEM IMAGES & SPACING
+===================================== */
+
+/* 道具圖片放大 */
+#panel[data-screen="gear"] .gear-art {
+  width: clamp(38px, 12vw, 54px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin: 0 auto 2px;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.08);
+}
+
+/* CHOOSE YOUR GEAR：增加標題上下距離 */
+#panel[data-screen="gear"] .gear-section-title {
+  margin: 12px 0 12px !important;
+}
+
+/* NEXT MAP：增加與上面道具框的距離 */
+#panel[data-screen="gear"] button[data-go="maps"] {
+  margin-top: 14px !important;
+}
+
+/* =====================================
+   STEP 2 — TALLER CARDS & BIGGER ITEMS
+===================================== */
+
+/* 六個道具：保持3欄，稍為加高 */
+#panel[data-screen="gear"] .gear-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+#panel[data-screen="gear"] .gear-card {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 0.88 / 1;
+  padding: 6px 5px;
+  gap: 4px;
+  justify-content: space-around;
+}
+
+/* 道具圖片加大 */
+#panel[data-screen="gear"] .gear-art {
+  width: clamp(48px, 14vw, 62px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+#panel[data-screen="gear"] .gear-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.12);
+}
+
+/* 道具名稱加大 */
+#panel[data-screen="gear"] .gear-name {
+  font-size: clamp(13px, 3.5vw, 16px);
+  line-height: 1.15;
+  font-weight: 1000;
+}
+
+/* 價錢加大少少 */
+#panel[data-screen="gear"] .gear-price {
+  font-size: 13px;
+}
+
+/* 描述保持清晰 */
+#panel[data-screen="gear"] .gear-description {
+  font-size: 10px;
+  line-height: 1.15;
+}
+
+/* 裝備按鈕 */
+#panel[data-screen="gear"] .gear-action {
+  font-size: 11px;
+  padding: 5px 3px;
+}
+
+/* =====================================
+   STEP 3 — MAP CARD BORDER FIX
+===================================== */
+
+/* 未選中的 Map：移除黑框，保留圓角 */
+#panel[data-screen="maps"] .map-card:not(.active) {
+  border: 3px solid transparent !important;
+  border-radius: 16px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+/* 已選中的 Map：保留原本黃色框 */
+#panel[data-screen="maps"] .map-card.active {
+  border: 3px solid #ffd34f !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 79, .35),
+    0 0 22px rgba(255, 204, 61, .65) !important;
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* STEP 3 — 強制移除未選中地圖黑框 */
+
+#panel[data-screen="maps"] .map-card:not(.active),
+#panel[data-screen="maps"] .map-card:not(.active):hover,
+#panel[data-screen="maps"] .map-card:not(.active):focus {
+  border: 3px solid transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+}
+
+/* 清除可能造成黑框的偽元素 */
+#panel[data-screen="maps"] .map-card:not(.active)::before,
+#panel[data-screen="maps"] .map-card:not(.active)::after {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 選中地圖：保留黃色框及光暈 */
+#panel[data-screen="maps"] .map-card.active {
+  border: 3px solid #ffd34f !important;
+  outline: none !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 79, .35),
+    0 0 22px rgba(255, 204, 61, .65) !important;
+}
+
+/* =====================================
+   STEP 3 — REMOVE ALL UNSELECTED MAP FRAMES
+===================================== */
+
+/* 未選中的地圖卡片 */
+#panel[data-screen="maps"] .map-card:not(.active) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+/* 未選中的地圖圖片 */
+#panel[data-screen="maps"] .map-card:not(.active) img {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 13px !important;
+}
+
+/* 選中的地圖：保留黃色框 */
+#panel[data-screen="maps"] .map-card.active {
+  border: 3px solid #ffd34f !important;
+  outline: none !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 211, 79, .35),
+    0 0 22px rgba(255, 204, 61, .65) !important;
+  overflow: hidden !important;
+}
+
+#panel[data-screen="maps"] .map-card.active img {
+  border: 0 !important;
+  border-radius: 12px !important;
+}
+
+
+/* =====================================
+   PAUSE SCREEN — CENTERED + YELLOW BUTTONS
+===================================== */
+
+#panel[data-screen="pause"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+#panel[data-screen="pause"] h1,
+#panel[data-screen="pause"] h2 {
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#panel[data-screen="pause"] button {
+  width: 100%;
+  max-width: 300px;
+  min-height: 48px;
+  background: linear-gradient(180deg, #ffe58a, #f5b936);
+  color: #38264b;
+  border: 2px solid #fff0b5;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+}
+
+/* HOW TO PLAY — CENTER CONTENT */
+#panel[data-screen="help"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#panel[data-screen="help"] > * {
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* BIGGER PAUSE BUTTON */
+#pause {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 8px;
+  font-size: 30px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#panel[data-screen="pause"] {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+#panel[data-screen="pause"] h1,
+#panel[data-screen="pause"] h2 {
+  text-align: center !important;
+  width: 100%;
+}
+
+/* HOW TO PLAY */
+#panel[data-screen="help"] {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+#panel[data-screen="help"] ol {
+  text-align: left;
+  max-width: 360px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#panel[data-screen="help"] .help-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  max-width: 350px;
+  margin: 8px auto;
+  text-align: left;
+}
+
+#panel[data-screen="help"] .help-item-row img {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  object-fit: contain;
+}
+
+#panel[data-screen="help"] .help-item-row span {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+
+/* How to Play layout */
+#panel[data-screen="help"] {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.help-screen {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.help-title {
+  margin: 0 0 2px;
+  text-align: center;
+}
+
+.help-section {
+  width: 100%;
+  margin: 0;
+}
+
+.help-controls-grid,
+.help-items-grid {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.help-controls-grid,
+.positive-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.negative-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.help-control-card,
+.help-item-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 4px;
+  color: #ded9f0;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.help-obstacle-icon {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 86px;
+  object-fit: contain;
+}
+
+.help-item-card img {
+  display: block;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.help-item-card span {
+  max-width: 150px;
+}
+
+.help-positive-title,
+.help-negative-title {
+  margin: 2px 0 0;
+  padding-bottom: 20px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.help-positive-title {
+  color: #5ee69c;
+}
+
+.help-negative-title {
+  color: #ff6b81;
+}
+
+#panel[data-screen="help"] .help-screen > button {
+  margin-top: 2px;
+}
+
+@media (max-width: 380px) {
+  .help-screen {
+    padding-left: 6px;
+    padding-right: 6px;
+    gap: 9px;
+  }
+
+  .help-control-card,
+  .help-item-card {
+    font-size: 11px;
+  }
+
+  .help-obstacle-icon {
+    height: 74px;
+  }
+
+  .help-item-card img {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* =====================================
+   HOW TO PLAY — CONTROL ICONS & SPACING
+===================================== */
+
+#panel[data-screen="help"] .help-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
+  align-items: start;
+  width: 100%;
+}
+
+#panel[data-screen="help"] .help-control-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+#panel[data-screen="help"] .help-obstacle-icon {
+  display: block;
+  width: 100%;
+  height: 120px;
+  flex: 0 0 120px;
+  overflow: visible;
+}
+
+#panel[data-screen="help"] .help-control-card span {
+  display: block;
+  line-height: 1.5;
+  font-size: 12px;
+  min-height: 42px;
+}
+
+/* Mission dark overlay */
+.mission-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* Mission popup */
+.mission-card {
+  width: min(100%, 390px);
+  max-height: 90%;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 24px 22px;
+  box-sizing: border-box;
+
+  background: #fff8e9;
+  border: 4px solid #f3b84b;
+  border-radius: 24px;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+
+  text-align: center;
+}
+
+/* Same heading style as CHOOSE YOUR MAP */
+.mission-heading {
+  width: 100%;
+  margin: 0 0 14px;
+  justify-content: center;
+}
+
+/* Large professor image */
+.mission-professor {
+  display: block;
+
+  width: min(100%, 280px);
+  height: 260px;
+
+  object-fit: contain;
+  object-position: center;
+
+  margin: 0 auto 12px;
+}
+
+/* Mission description */
+.mission-description {
+  max-width: 310px;
+
+  margin: 8px 0 20px;
+
+  color: #393047;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* Keep popup Next button consistent */
+.mission-card .primary {
+  width: 100%;
+  max-width: 260px;
+}
+
+/* STEP 3 — NEXT button same width as BACK */
+#panel[data-screen="maps"] button.primary {
+  display: block;
+  width: min(85%, 280px) !important;
+  max-width: 280px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 0 auto;
+}
+
