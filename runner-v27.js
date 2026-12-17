@@ -45,7 +45,7 @@ const charArt = ['assets/1. Jay.jpg','assets/2. Miko.jpg','assets/3. Baobao.jpg'
 const selectScreenArt = [
   'assets/1. Jay.jpg',
   'assets/2. Miko.jpg',
-  'assets/3. BaoBao.jpg',
+  'assets/3. Baobao.jpg',
   'assets/4. Zippy.jpg'
 ];
 const catchArt = ['assets/caught_jay.webp','assets/caught_miko.webp','assets/caught_baobao.webp','assets/caught_zippy.webp'];
@@ -515,8 +515,8 @@ function showMission() {
     >
 
     <p class="mission-description">
-      Run as much as you can before<br>
-      Prof. Li Xi catches you!
+      Run as far as you can before<br>
+      Prof. Xi Li catches you!
     </p>
 
     <button class="primary" data-go="start" type="button">
@@ -730,7 +730,7 @@ function finish(){
 
   render(`
     <div class="result-head">
-      <h2>You were caught by Prof. Li Xi!!!</h2>
+      <h2>You were caught by Prof. Xi Li!!!</h2>
 
       <div class="catch-scene poster">
         <img
@@ -797,7 +797,22 @@ panel.addEventListener('click', e => {
 
   if (b.dataset.char !== undefined) {
     character = +b.dataset.char;
-    characters();
+
+    const art = panel.querySelector('.character-select-art');
+
+    if (art) {
+      art.src = selectScreenArt[character];
+      art.alt = `${chars[character][0]} character selection`;
+    }
+
+    panel.querySelectorAll('[data-char]').forEach(btn => {
+      btn.classList.toggle(
+        'selected',
+        Number(btn.dataset.char) === character
+      );
+    });
+
+    return;
   } else if (b.dataset.gear !== undefined) {
     const i = +b.dataset.gear;
     equip = equip.includes(i)
@@ -919,7 +934,7 @@ function hurt(){
   run.prof=2.5;
   run.streak=0;
 
-  showPickupPopup('Professor Li Xi is catching up!');
+  showPickupPopup('Prof. Xi Li is catching up!');
 
   tone(130,.25,'sawtooth');
 
