@@ -179,8 +179,8 @@
   position: absolute;
   left: 4%;
   width: 92%;
-  top: 76%;
-  height: 11%;
+  top: 70%;
+  height: 17%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -2567,4 +2567,46 @@
 #hud > * {
   flex-shrink: 1;
   min-width: 0;
+}
+
+/* =====================================
+   GAME OVER — LARGER IMAGE, SMALLER SCORE
+===================================== */
+
+/* Give the character image more vertical space */
+#panel[data-screen="end"] .catch-scene.poster {
+  height: clamp(280px, 43vh, 380px) !important;
+  min-height: 0 !important;
+  margin: 8px auto 10px !important;
+  overflow: visible !important;
+}
+
+#panel[data-screen="end"] .catch-poster {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+/* Make the Final Score box more compact */
+#panel[data-screen="end"] .result-score {
+  padding: 8px 12px !important;
+  margin: 6px auto !important;
+  min-height: 0 !important;
+}
+
+#panel[data-screen="end"] .result-score small {
+  font-size: 11px !important;
+}
+
+#panel[data-screen="end"] .result-score h1 {
+  font-size: clamp(30px, 8vw, 40px) !important;
+  line-height: 1 !important;
+  margin: 3px 0 !important;
+}
+
+#panel[data-screen="end"] .result-score .record {
+  font-size: 11px !important;
+  margin-top: 3px !important;
 }
